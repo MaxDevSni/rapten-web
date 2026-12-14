@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rapten Group s.r.o. – Stavební práce od základů po fasádu</title>
+  <meta name="claude:search" content="Firemní web stavební firmy Rapten Group v tmavém industriálním stylu s oranžovým akcentem. Představuje osm oblastí stavebních prací od zednických a betonářských prací po fasády, zámkovou dlažbu a ploty, postup spolupráce, galerii realizací a poptávkový formulář. Jednostránkový web, landing page stavební firmy.">
+  <meta name="description" content="Rapten Group s.r.o. – zednické, betonářské a armovací práce, omítky, fasády a zateplení, zámková dlažba, zemní a bourací práce a ploty. Individuální přístup, kvalita a spolehlivost.">
+  <meta name="theme-color" content="#121314">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Rapten Group s.r.o.">
+  <meta property="og:title" content="Rapten Group s.r.o. – Stavíme pevně. Od základů po fasádu.">
+  <meta property="og:description" content="Komplexní stavební práce – od přípravy pozemku a základových konstrukcí až po finální úpravy. Individuální přístup, kvalita a spolehlivost.">
+  <!-- TODO: doplnit og:url a og:image (1200×630) po nasazení na doménu -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23121314'/%3E%3Cpath fill='%23F28C28' d='M7 6h6v28H7zM15 6h12l6 6v5l-6 6H15v-5h10l2-2v-3l-2-2H15zM19 25h7l8 9h-7z'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Mark JS availability early to avoid flash of hidden reveal content -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS
+       ========================================================= */
+    :root {
+      /* Colors */
+      --c-bg: #121314;
+      --c-bg-2: #1b1d1f;
+      --c-bg-3: #2a2d30;
+      --c-bg-4: #34383c;
+      --c-line: rgba(255, 255, 255, 0.08);
+      --c-line-strong: rgba(255, 255, 255, 0.16);
+      --c-text: #ecebe7;
+      --c-text-muted: #a9adb1;
+      --c-text-dim: #8a8f94;
+      --c-accent: #f28c28;
+      --c-accent-hover: #ff9d3d;
+      --c-accent-ink: #121314;
+      --c-accent-soft: rgba(242, 140, 40, 0.12);
+      --c-error: #ff7b6b;
+      --c-success: #7fd18b;
+
+      /* Typography */
+      --f-head: "Oswald", "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+      --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --fs-xs: 0.8125rem;
+      --fs-sm: 0.9375rem;
+      --fs-md: 1.0625rem;
+      --fs-lg: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+      --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --fs-h2: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+      --fs-h1: clamp(2.6rem, 1.4rem + 6.2vw, 6rem);
+
+      /* Spacing / layout */
+      --container: 1240px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+      --section-y: clamp(4.5rem, 3rem + 7vw, 8.5rem);
+      --header-h: 72px;
+      --radius: 2px;
+      --radius-md: 4px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --dur: 0.7s;
+
+      /* Textures */
+      --tex-grid:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+      --tex-hazard: repeating-linear-gradient(-45deg, var(--c-accent) 0 8px, transparent 8px 16px);
+    }
+
+    /* =========================================================
+       2. RESET & BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 8px);
+    }
+    body {
+      margin: 0;
+      background-color: var(--c-bg);
+      color: var(--c-text);
+      font-family: var(--f-body);
+      font-size: var(--fs-md);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    /* Subtle concrete grain over the whole page */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+    body.menu-open { overflow: hidden; }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 {
+      font-family: var(--f-head);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+    }
+    ::selection { background: var(--c-accent); color: var(--c-accent-ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--c-accent);
+      outline-offset: 3px;
+      border-radius: var(--radius);
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      top: -100px; left: 1rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      background: var(--c-accent);
+      color: var(--c-accent-ink);
+      font-weight: 600;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    main, footer { position: relative; z-index: 1; }
+
+    /* =========================================================
+       3. LAYOUT PRIMITIVES
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .section { padding-block: var(--section-y); position: relative; }
+    .section--alt { background: var(--c-bg-2); }
+    .section--alt::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: var(--tex-grid);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+      pointer-events: none;
+    }
+    .section > .container { position: relative; }
+
+    .section-head {
+      display: grid;
+      gap: 1.25rem;
+      margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+    }
+    @media (min-width: 900px) {
+      .section-head--split {
+        grid-template-columns: 1.1fr 1fr;
+        align-items: end;
+        gap: 3rem;
+      }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--f-head);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px; height: 2px;
+      background: currentColor;
+    }
+    .section-title { font-size: var(--fs-h2); font-weight: 700; }
+    .section-title .accent { color: var(--c-accent); }
+    .section-lead {
+      color: var(--c-text-muted);
+      font-size: var(--fs-lg);
+      max-width: 38rem;
+    }
+
+    /* =========================================================
+       4. BUTTONS
+       ========================================================= */
+    .btn {
+      --btn-bg: transparent;
+      --btn-fg: var(--c-text);
+      --btn-bd: var(--c-line-strong);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 52px;
+      padding: 0.85rem 1.6rem;
+      border: 1px solid var(--btn-bd);
+      border-radius: var(--radius);
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-family: var(--f-head);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+    }
+    .btn svg { width: 18px; height: 18px; transition: transform 0.25s var(--ease-out); }
+    .btn:hover svg { transform: translateX(3px); }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      --btn-bg: var(--c-accent);
+      --btn-fg: var(--c-accent-ink);
+      --btn-bd: var(--c-accent);
+    }
+    .btn--primary:hover { --btn-bg: var(--c-accent-hover); --btn-bd: var(--c-accent-hover); }
+    .btn--ghost:hover { --btn-bd: var(--c-text); background: rgba(255,255,255,0.04); }
+    .btn--sm { min-height: 42px; padding: 0.6rem 1.1rem; font-size: 0.875rem; }
+    .btn--block { width: 100%; }
+
+    /* =========================================================
+       5. HEADER & NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: var(--header-h);
+      transition: border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    /* Backdrop lives on a pseudo-element so the fixed mobile nav is not trapped */
+    .site-header::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: rgba(18, 19, 20, 0);
+      transition: background-color 0.3s;
+      z-index: -1;
+    }
+    .site-header.is-scrolled,
+    body.menu-open .site-header { border-bottom-color: var(--c-line); }
+    .site-header.is-scrolled::before,
+    body.menu-open .site-header::before {
+      background: rgba(18, 19, 20, 0.88);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    /* Logo */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+    .logo__mark { width: 34px; height: 34px; color: var(--c-accent); }
+    .logo__text {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--f-head);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .logo__name { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.14em; }
+    .logo__sub {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.22rem;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.52em;
+      color: var(--c-text-muted);
+    }
+    .logo__sub::before {
+      content: "";
+      width: 10px; height: 2px;
+      background: var(--c-accent);
+    }
+
+    /* Nav – mobile first (off-canvas panel) */
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      z-index: 49;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem var(--gutter) calc(2rem + env(safe-area-inset-bottom));
+      background: var(--c-bg);
+      background-image: var(--tex-grid);
+      background-size: 48px 48px;
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), visibility 0s linear 0.3s;
+    }
+    .nav.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), visibility 0s;
+    }
+    .nav__list { display: grid; }
+    .nav__link {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--c-line);
+      font-family: var(--f-head);
+      font-size: clamp(1.6rem, 7vw, 2.2rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav__link .nav__num {
+      font-size: 0.8rem;
+      color: var(--c-accent);
+      letter-spacing: 0.1em;
+    }
+    .nav__link:hover, .nav__link.is-active { color: var(--c-accent); }
+    .nav__cta { margin-top: 2rem; }
+
+    .header-cta { display: none; }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px; height: 48px;
+      margin-right: -10px;
+      background: none;
+      border: 0;
+      border-radius: var(--radius);
+    }
+    .menu-toggle__bars { position: relative; width: 24px; height: 14px; }
+    .menu-toggle__bars span {
+      position: absolute;
+      left: 0;
+      height: 2px;
+      background: var(--c-text);
+      transition: transform 0.3s var(--ease-out), opacity 0.2s, width 0.3s var(--ease-out), top 0.3s var(--ease-out);
+    }
+    .menu-toggle__bars span:nth-child(1) { top: 0; width: 24px; }
+    .menu-toggle__bars span:nth-child(2) { top: 6px; width: 16px; background: var(--c-accent); }
+    .menu-toggle__bars span:nth-child(3) { top: 12px; width: 24px; }
+    .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(2) { opacity: 0; width: 0; }
+    .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+    @media (min-width: 1024px) {
+      .menu-toggle, .nav__cta, .nav__link .nav__num { display: none; }
+      .nav {
+        position: static;
+        flex-direction: row;
+        padding: 0;
+        background: none;
+        overflow: visible;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .nav__list { display: flex; gap: 0.25rem; }
+      .nav__link {
+        position: relative;
+        padding: 0.5rem 0.85rem;
+        border: 0;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        color: var(--c-text-muted);
+      }
+      .nav__link::after {
+        content: "";
+        position: absolute;
+        left: 0.85rem; right: 0.85rem; bottom: 0.1rem;
+        height: 2px;
+        background: var(--c-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s var(--ease-out);
+      }
+      .nav__link:hover { color: var(--c-text); }
+      .nav__link.is-active { color: var(--c-text); }
+      .nav__link.is-active::after, .nav__link:hover::after { transform: scaleX(1); }
+      .header-cta { display: inline-flex; }
+    }
+
+    /* =========================================================
+       6. HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero__bg {
+      position: absolute; inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(60% 50% at 80% 30%, rgba(242,140,40,0.10), transparent 70%),
+        radial-gradient(50% 60% at 10% 90%, rgba(255,255,255,0.04), transparent 70%),
+        linear-gradient(180deg, #151617 0%, var(--c-bg) 100%);
+    }
+    .hero__bg::before {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: var(--tex-grid);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 90% 80% at 60% 40%, #000 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 60% 40%, #000 30%, transparent 80%);
+    }
+    .hero__grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+      flex: 1;
+    }
+    @media (min-width: 1024px) {
+      .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 2rem; }
+    }
+    .hero__title {
+      font-size: var(--fs-h1);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.005em;
+      margin-top: 1.5rem;
+    }
+    .hero__title .line { display: block; }
+    .hero__title .accent { color: var(--c-accent); }
+    .hero__lead {
+      margin-top: 1.75rem;
+      max-width: 34rem;
+      font-size: var(--fs-lg);
+      color: var(--c-text-muted);
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2.25rem;
+    }
+    @media (max-width: 479px) {
+      .hero__actions .btn { flex: 1 1 100%; }
+    }
+    .hero__visual {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+    .hero__visual svg { width: 100%; height: auto; overflow: visible; }
+    @media (max-width: 1023px) {
+      .hero__visual { max-width: 460px; opacity: 0.9; }
+    }
+
+    /* Trust strip */
+    .trust {
+      position: relative;
+      margin-top: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--c-line);
+      background: rgba(27, 29, 31, 0.7);
+    }
+    .trust::before {
+      content: "";
+      position: absolute;
+      top: -1px; left: 0;
+      width: min(240px, 40%);
+      height: 4px;
+      background: var(--tex-hazard);
+    }
+    .trust__list {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-flow: dense;
+    }
+    @media (min-width: 768px) {
+      .trust__list { grid-template-columns: repeat(3, 1fr); }
+    }
+    .trust__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--c-line);
+    }
+    .trust__item:last-child { border-bottom: 0; }
+    @media (min-width: 768px) {
+      .trust__item {
+        padding: 1.85rem 1.75rem;
+        border-bottom: 0;
+        border-left: 1px solid var(--c-line);
+      }
+      .trust__item:first-child { border-left: 0; padding-left: 0; }
+    }
+    .trust__icon {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 44px; height: 44px;
+      border: 1px solid var(--c-line-strong);
+      color: var(--c-accent);
+    }
+    .trust__icon svg { width: 22px; height: 22px; }
+    .trust__title {
+      font-family: var(--f-head);
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .trust__text { font-size: var(--fs-sm); color: var(--c-text-muted); line-height: 1.5; margin-top: 0.2rem; }
+
+    /* Hero crane subtle sway (disabled for reduced motion) */
+    @keyframes hook-sway {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.2deg); }
+    }
+    .crane-load { transform-origin: 362px 82px; animation: hook-sway 6s ease-in-out infinite; }
+
+    /* =========================================================
+       7. ABOUT
+       ========================================================= */
+    .about__grid {
+      display: grid;
+      gap: 3rem;
+    }
+    @media (min-width: 960px) {
+      .about__grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    }
+    .about__text {
+      font-size: clamp(1.2rem, 1rem + 0.9vw, 1.6rem);
+      line-height: 1.5;
+      color: var(--c-text);
+      font-weight: 500;
+    }
+    .about__text strong { color: var(--c-accent); font-weight: 600; }
+    .about__note { margin-top: 1.5rem; color: var(--c-text-muted); }
+
+    /* Construction stages track */
+    .stages {
+      position: relative;
+      border: 1px solid var(--c-line);
+      background: var(--c-bg-2);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+    }
+    .stages__label {
+      font-family: var(--f-head);
+      font-size: var(--fs-xs);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--c-text-dim);
+      margin-bottom: 1.5rem;
+    }
+    .stages__list { position: relative; display: grid; gap: 0; counter-reset: stage; }
+    .stages__list::before {
+      content: "";
+      position: absolute;
+      left: 11px; top: 12px; bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--c-accent), var(--c-bg-4));
+    }
+    .stages__item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 1.25rem;
+      padding: 0.85rem 0;
+      counter-increment: stage;
+    }
+    .stages__dot {
+      position: relative;
+      z-index: 1;
+      width: 24px; height: 24px;
+      margin-top: 2px;
+      background: var(--c-bg-2);
+      border: 2px solid var(--c-accent);
+      transform: rotate(45deg) scale(0.7);
+    }
+    .stages__item:first-child .stages__dot { background: var(--c-accent); }
+    .stages__name {
+      font-family: var(--f-head);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stages__desc { font-size: var(--fs-sm); color: var(--c-text-muted); line-height: 1.5; }
+
+    /* =========================================================
+       8. SERVICES
+       ========================================================= */
+    .services__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--c-line);
+      border: 1px solid var(--c-line);
+    }
+    @media (min-width: 640px) { .services__grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1200px) { .services__grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .service {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.6rem, 2.5vw, 2rem);
+      background: var(--c-bg);
+      overflow: hidden;
+      transition: background-color 0.35s var(--ease-out);
+    }
+    .service::before {
+      /* accent rail that grows on hover */
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 3px;
+      background: var(--c-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease-out);
+    }
+    .service:hover, .service:focus-within { background: var(--c-bg-2); }
+    .service:hover::before, .service:focus-within::before { transform: scaleX(1); }
+    .service__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+    .service__icon {
+      display: grid;
+      place-items: center;
+      width: 60px; height: 60px;
+      background: var(--c-bg-3);
+      color: var(--c-accent);
+      transition: background-color 0.35s, color 0.35s;
+    }
+    .service:hover .service__icon { background: var(--c-accent); color: var(--c-accent-ink); }
+    .service__icon svg { width: 32px; height: 32px; }
+    .service__num {
+      font-family: var(--f-head);
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--c-bg-4);
+      transition: -webkit-text-stroke-color 0.35s;
+    }
+    .service:hover .service__num { -webkit-text-stroke-color: var(--c-accent); }
+    .service__title {
+      font-size: var(--fs-h3);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .service__list { display: grid; gap: 0.5rem; margin-bottom: 1.75rem; }
+    .service__list li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+      color: var(--c-text-muted);
+    }
+    .service__list li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.6em;
+      width: 7px; height: 7px;
+      border: 1.5px solid var(--c-accent);
+      transform: rotate(45deg);
+    }
+    .service__link {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0;
+      font-family: var(--f-head);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-text);
+      border-bottom: 1px solid var(--c-line-strong);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .service__link svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease-out); }
+    .service__link:hover { color: var(--c-accent); border-color: var(--c-accent); }
+    .service__link:hover svg { transform: translateX(3px); }
+
+    /* =========================================================
+       9. PROCESS
+       ========================================================= */
+    .process__list {
+      position: relative;
+      display: grid;
+      gap: 1.25rem;
+      counter-reset: step;
+    }
+    @media (min-width: 768px) { .process__list { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) {
+      .process__list { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+      .process__list::before {
+        content: "";
+        position: absolute;
+        top: 36px; left: 36px; right: 36px;
+        height: 2px;
+        background: repeating-linear-gradient(to right, var(--c-bg-4) 0 10px, transparent 10px 18px);
+      }
+    }
+    .step { position: relative; }
+    .step__marker {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 72px; height: 72px;
+      background: var(--c-bg-3);
+      border: 1px solid var(--c-line-strong);
+      color: var(--c-accent);
+      margin-bottom: 1.5rem;
+    }
+    .step__marker svg { width: 30px; height: 30px; }
+    .step__marker::after {
+      content: attr(data-step);
+      position: absolute;
+      right: -10px; bottom: -10px;
+      display: grid;
+      place-items: center;
+      width: 28px; height: 28px;
+      background: var(--c-accent);
+      color: var(--c-accent-ink);
+      font-family: var(--f-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .step__body {
+      border-left: 2px solid var(--c-line);
+      padding-left: 1.25rem;
+    }
+    @media (min-width: 1100px) { .step__body { border-left: 0; padding-left: 0; } }
+    .step__title { font-size: var(--fs-h3); font-weight: 600; margin-bottom: 0.6rem; }
+    .step__text { color: var(--c-text-muted); font-size: var(--fs-sm); line-height: 1.6; }
+
+    /* =========================================================
+       10. WHY US
+       ========================================================= */
+    .why__grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 700px) { .why__grid { grid-template-columns: repeat(2, 1fr); } }
+    .why-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      background: linear-gradient(145deg, var(--c-bg-3) 0%, var(--c-bg-2) 60%);
+      border: 1px solid var(--c-line);
+      overflow: hidden;
+    }
+    .why-card::after {
+      /* corner bracket */
+      content: "";
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 18px; height: 18px;
+      border-top: 2px solid var(--c-accent);
+      border-right: 2px solid var(--c-accent);
+      opacity: 0.6;
+    }
+    .why-card__icon {
+      display: grid;
+      place-items: center;
+      width: 52px; height: 52px;
+      border: 1px solid var(--c-accent);
+      color: var(--c-accent);
+    }
+    .why-card__icon svg { width: 26px; height: 26px; }
+    .why-card__title { font-size: var(--fs-h3); font-weight: 600; margin-bottom: 0.5rem; }
+    .why-card__text { color: var(--c-text-muted); font-size: var(--fs-sm); line-height: 1.6; }
+
+    /* CTA band */
+    .cta-band {
+      position: relative;
+      margin-top: clamp(3rem, 6vw, 5rem);
+      padding: clamp(2rem, 5vw, 3.5rem);
+      background: var(--c-accent);
+      color: var(--c-accent-ink);
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .cta-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(100deg, transparent 30%, #000 100%);
+      -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 100%);
+    }
+    @media (min-width: 860px) { .cta-band { grid-template-columns: 1fr auto; gap: 3rem; } }
+    .cta-band__title { font-size: clamp(1.6rem, 1.2rem + 2vw, 2.5rem); font-weight: 700; }
+    .cta-band__text { margin-top: 0.5rem; font-weight: 500; opacity: 0.85; }
+    .cta-band .btn {
+      --btn-bg: var(--c-bg);
+      --btn-fg: var(--c-text);
+      --btn-bd: var(--c-bg);
+    }
+    .cta-band .btn:hover { --btn-bg: var(--c-bg-3); --btn-bd: var(--c-bg-3); }
+    .cta-band .btn:focus-visible { outline-color: var(--c-bg); }
+
+    /* =========================================================
+       11. REFERENCES (placeholder gallery)
+       ========================================================= */
+    .gallery {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 600px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .gallery__item--wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+    }
+    @media (min-width: 1024px) {
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+    }
+    .gallery__item {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--c-bg-2);
+      border: 1px solid var(--c-line);
+    }
+    @media (min-width: 1024px) {
+      .gallery__item--wide { aspect-ratio: auto; }
+    }
+    /* Drop-in photo support: <img class="gallery__img" ...> */
+    .gallery__img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .gallery__item:hover .gallery__img { transform: scale(1.04); }
+    .gallery__placeholder {
+      position: absolute; inset: 0;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--c-text-dim);
+      transition: transform 0.8s var(--ease-out);
+    }
+    .gallery__item:hover .gallery__placeholder { transform: scale(1.03); }
+    .gallery__placeholder svg { width: 48px; height: 48px; color: var(--c-bg-4); transition: color 0.3s; }
+    .gallery__item:hover .gallery__placeholder svg { color: var(--c-accent); }
+    .gallery__label {
+      font-family: var(--f-head);
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-text-muted);
+    }
+    .gallery__tag {
+      position: absolute;
+      left: 0; bottom: 0;
+      padding: 0.5rem 0.9rem;
+      background: var(--c-bg);
+      font-family: var(--f-head);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      margin: 0;
+      border-top: 1px solid var(--c-line);
+      border-right: 1px solid var(--c-line);
+    }
+    /* Pattern variants */
+    .pat-bricks {
+      background-image:
+        linear-gradient(rgba(18,19,20,0.35), rgba(18,19,20,0.85)),
+        linear-gradient(335deg, rgba(255,255,255,0.03) 23px, transparent 23px),
+        linear-gradient(155deg, rgba(255,255,255,0.03) 23px, transparent 23px),
+        linear-gradient(to bottom, var(--c-bg-3) 1px, transparent 1px),
+        linear-gradient(to right, var(--c-bg-3) 1px, transparent 1px);
+      background-size: 100% 100%, 58px 58px, 58px 58px, 64px 32px, 64px 64px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+    .pat-bricks-alt {
+      background-image:
+        linear-gradient(rgba(18,19,20,0.3), rgba(18,19,20,0.85)),
+        repeating-linear-gradient(to bottom, transparent 0 30px, var(--c-bg-3) 30px 32px),
+        repeating-linear-gradient(to right, transparent 0 62px, var(--c-bg-3) 62px 64px);
+    }
+    .pat-hatch {
+      background-image:
+        radial-gradient(circle at 70% 20%, rgba(242,140,40,0.08), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 14px);
+    }
+    .pat-dots {
+      background-image:
+        linear-gradient(rgba(18,19,20,0.2), rgba(18,19,20,0.8)),
+        radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1.5px);
+      background-size: 100% 100%, 18px 18px;
+    }
+    .pat-mesh {
+      background-image:
+        radial-gradient(circle at 30% 80%, rgba(242,140,40,0.06), transparent 55%),
+        linear-gradient(to right, rgba(255,255,255,0.05) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255,255,255,0.05) 2px, transparent 2px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+    }
+    .pat-concrete {
+      background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.05), transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.04), transparent 50%),
+        linear-gradient(160deg, var(--c-bg-3), var(--c-bg-2));
+    }
+    .gallery__note {
+      margin-top: 1.5rem;
+      font-size: var(--fs-sm);
+      color: var(--c-text-dim);
+    }
+
+    /* =========================================================
+       12. CONTACT
+       ========================================================= */
+    .contact__grid {
+      display: grid;
+      gap: 3rem;
+    }
+    @media (min-width: 1024px) {
+      .contact__grid { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: start; }
+    }
+    .contact-info { display: grid; gap: 0; border-top: 1px solid var(--c-line); }
+    .contact-info__item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--c-line);
+    }
+    .contact-info__icon {
+      display: grid;
+      place-items: center;
+      width: 44px; height: 44px;
+      background: var(--c-bg-3);
+      color: var(--c-accent);
+    }
+    .contact-info__icon svg { width: 20px; height: 20px; }
+    .contact-info__label {
+      display: block;
+      font-size: var(--fs-xs);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-text-dim);
+    }
+    .contact-info__value {
+      font-family: var(--f-head);
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      word-break: break-word;
+    }
+    a.contact-info__value:hover { color: var(--c-accent); }
+    .contact__company {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--c-accent);
+      background: var(--c-bg-2);
+      font-size: var(--fs-sm);
+      color: var(--c-text-muted);
+    }
+    .contact__company strong { display: block; color: var(--c-text); font-family: var(--f-head); font-size: 1.1rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+
+    /* Form */
+    .form-card {
+      position: relative;
+      background: var(--c-bg-2);
+      border: 1px solid var(--c-line);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+    }
+    .form-card::before {
+      content: "";
+      position: absolute;
+      top: -1px; left: -1px;
+      width: 120px; height: 4px;
+      background: var(--tex-hazard);
+    }
+    .form-card__title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 700; }
+    .form-card__lead { margin-top: 0.5rem; color: var(--c-text-muted); font-size: var(--fs-sm); }
+    .form { display: grid; gap: 1.25rem; margin-top: 2rem; }
+    .form__row { display: grid; gap: 1.25rem; }
+    @media (min-width: 640px) { .form__row--2 { grid-template-columns: 1fr 1fr; } }
+    .field { display: grid; gap: 0.45rem; }
+    .field__label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-text-muted);
+    }
+    .field__label .req { color: var(--c-accent); }
+    .field__control {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.85rem 1rem;
+      background: var(--c-bg);
+      border: 1px solid var(--c-line-strong);
+      border-radius: var(--radius);
+      color: var(--c-text);
+      font-size: 1rem; /* >=16px prevents iOS zoom */
+      line-height: 1.4;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field__control::placeholder { color: var(--c-text-dim); opacity: 1; }
+    .field__control:hover { border-color: rgba(255,255,255,0.28); }
+    .field__control:focus {
+      outline: none;
+      border-color: var(--c-accent);
+      box-shadow: 0 0 0 3px var(--c-accent-soft);
+    }
+    textarea.field__control { min-height: 140px; resize: vertical; }
+    select.field__control {
+      padding-right: 2.75rem;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F28C28' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 12px 8px;
+    }
+    .field__control option { background: var(--c-bg-2); color: var(--c-text); }
+    .field.is-invalid .field__control { border-color: var(--c-error); }
+    .field.is-invalid .field__control:focus { box-shadow: 0 0 0 3px rgba(255,123,107,0.18); }
+    .field__error {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: var(--fs-xs);
+      color: var(--c-error);
+    }
+    .field.is-invalid .field__error { display: flex; }
+
+    .checkbox {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      font-size: var(--fs-sm);
+      color: var(--c-text-muted);
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    .checkbox input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px; height: 24px;
+      margin: 0;
+      border: 1px solid var(--c-line-strong);
+      background: var(--c-bg);
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .checkbox input::after {
+      content: "";
+      width: 6px; height: 11px;
+      margin-top: -2px;
+      border-right: 2px solid var(--c-accent-ink);
+      border-bottom: 2px solid var(--c-accent-ink);
+      transform: rotate(45deg) scale(0);
+      transition: transform 0.15s var(--ease-out);
+    }
+    .checkbox input:checked { background: var(--c-accent); border-color: var(--c-accent); }
+    .checkbox input:checked::after { transform: rotate(45deg) scale(1); }
+    .field.is-invalid .checkbox input { border-color: var(--c-error); }
+
+    .form__footer { display: grid; gap: 1rem; margin-top: 0.5rem; }
+    @media (min-width: 640px) {
+      .form__footer { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; }
+    }
+    .form__hint { font-size: var(--fs-xs); color: var(--c-text-dim); }
+    .form__summary {
+      display: none;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(255,123,107,0.4);
+      background: rgba(255,123,107,0.08);
+      color: var(--c-error);
+      font-size: var(--fs-sm);
+    }
+    .form__summary.is-visible { display: block; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: left;
+      padding-top: 1rem;
+    }
+    .form-success.is-visible { display: block; animation: fade-up 0.5s var(--ease-out) both; }
+    .form-success:focus { outline: none; }
+    .form-success__icon {
+      display: grid;
+      place-items: center;
+      width: 64px; height: 64px;
+      background: var(--c-accent);
+      color: var(--c-accent-ink);
+      margin-bottom: 1.5rem;
+    }
+    .form-success__icon svg { width: 32px; height: 32px; }
+    .form-success__title { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); font-weight: 700; }
+    .form-success__text { margin-top: 0.75rem; color: var(--c-text-muted); max-width: 32rem; }
+    .form-success .btn { margin-top: 1.75rem; }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* =========================================================
+       13. FOOTER
+       ========================================================= */
+    .site-footer {
+      background: #0d0e0f;
+      border-top: 1px solid var(--c-line);
+      padding-top: clamp(3.5rem, 6vw, 5rem);
+    }
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: -1px; left: 0; right: 0;
+      height: 4px;
+      background: var(--tex-hazard);
+      opacity: 0.85;
+    }
+    .footer__grid {
+      display: grid;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+    }
+    @media (min-width: 700px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+    @media (min-width: 1024px) { .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+    .footer__about { margin-top: 1.25rem; color: var(--c-text-muted); font-size: var(--fs-sm); max-width: 22rem; }
+    .footer__title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--c-text-dim);
+      margin-bottom: 1.1rem;
+    }
+    .footer__links { display: grid; gap: 0.55rem; font-size: var(--fs-sm); color: var(--c-text-muted); }
+    .footer__links a { color: var(--c-text-muted); transition: color 0.2s; }
+    .footer__links a:hover { color: var(--c-accent); }
+    .footer__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--c-line);
+      font-size: var(--fs-xs);
+      color: var(--c-text-dim);
+    }
+    .to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--f-head);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--c-text-muted);
+      transition: color 0.2s;
+    }
+    .to-top svg { width: 14px; height: 14px; }
+    .to-top:hover { color: var(--c-accent); }
+
+    /* =========================================================
+       14. SCROLL REVEAL (transform / opacity only)
+       ========================================================= */
+    .js .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition:
+        opacity var(--dur) var(--ease-out),
+        transform var(--dur) var(--ease-out);
+      transition-delay: calc(var(--d, 0) * 90ms);
+    }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* =========================================================
+       15. REDUCED MOTION
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+      .crane-load { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- SVG sprite: reusable symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 40 40">
+        <path fill="currentColor" d="M7 6h6v28H7zM15 6h12l6 6v5l-6 6H15v-5h10l2-2v-3l-2-2H15zM19 25h7l8 9h-7z"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M4 12h15M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M12 20V5M6 11l6-6 6 6"/>
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 48 48">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 14h9l3-5h12l3 5h9v25H6z"/>
+          <circle cx="24" cy="26" r="8"/>
+          <path d="M36 19h2"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#uvod" aria-label="Rapten Group – na začátek stránky">
+        <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+        <span class="logo__text" aria-hidden="true">
+          <span class="logo__name">Rapten</span>
+          <span class="logo__sub">Group</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="hlavni-navigace" aria-label="Hlavní navigace">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#o-nas"><span class="nav__num">01</span>O nás</a></li>
+          <li><a class="nav__link" href="#sluzby"><span class="nav__num">02</span>Služby</a></li>
+          <li><a class="nav__link" href="#postup"><span class="nav__num">03</span>Jak pracujeme</a></li>
+          <li><a class="nav__link" href="#proc-my"><span class="nav__num">04</span>Proč my</a></li>
+          <li><a class="nav__link" href="#reference"><span class="nav__num">05</span>Reference</a></li>
+          <li><a class="nav__link" href="#kontakt"><span class="nav__num">06</span>Kontakt</a></li>
+        </ul>
+        <a class="btn btn--primary btn--block nav__cta" href="#kontakt">
+          Nezávazná poptávka
+          <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+        </a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm header-cta" href="#kontakt">Poptávka</a>
+
+      <button class="menu-toggle" type="button" aria-controls="hlavni-navigace" aria-expanded="false" aria-label="Otevřít menu">
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="uvod" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow reveal">Stavební práce · Rapten Group s.r.o.</p>
+          <h1 class="hero__title reveal" id="hero-title" style="--d:1">
+            <span class="line">Stavíme pevně.</span>
+            <span class="line accent">Od základů</span>
+            <span class="line accent">po fasádu.</span>
+          </h1>
+          <p class="hero__lead reveal" style="--d:2">
+            Zednické, betonářské, fasádní i zemní práce z jedné ruky. Realizujeme novostavby
+            i rekonstrukce s důrazem na kvalitní provedení, čistou práci a dodržení domluvených termínů.
+          </p>
+          <div class="hero__actions reveal" style="--d:3">
+            <a class="btn btn--primary" href="#kontakt">
+              Nezávazná poptávka
+              <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#sluzby">Naše služby</a>
+          </div>
+        </div>
+
+        <!-- Hero illustration: building under construction with tower crane -->
+        <div class="hero__visual reveal" style="--d:2" aria-hidden="true">
+          <svg viewBox="0 0 520 460" focusable="false">
+            <defs>
+              <pattern id="hero-bricks" width="24" height="12" patternUnits="userSpaceOnUse">
+                <rect width="24" height="12" fill="#1f2123"/>
+                <path d="M0 0.5h24M0 6.5h24M12 0.5v6M0 6.5v6M24 6.5v6" stroke="#34383c" stroke-width="1"/>
+              </pattern>
+              <pattern id="hero-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path d="M0 0v8" stroke="rgba(242,140,40,0.35)" stroke-width="2"/>
+              </pattern>
+              <linearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a2d30"/>
+                <stop offset="1" stop-color="#1b1d1f"/>
+              </linearGradient>
+            </defs>
+
+            <!-- ground -->
+            <path d="M0 420h520" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+            <path d="M0 428h520" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="6 8"/>
+
+            <!-- building: ground floor infill -->
+            <rect x="208" y="364" width="56" height="56" fill="url(#hero-bricks)"/>
+            <rect x="272" y="364" width="56" height="56" fill="url(#hero-bricks)"/>
+            <rect x="336" y="364" width="56" height="56" fill="url(#hero-bricks)"/>
+            <rect x="400" y="364" width="60" height="56" fill="url(#hero-bricks)"/>
+            <!-- door / window openings -->
+            <rect x="290" y="382" width="20" height="38" fill="#121314"/>
+            <rect x="350" y="378" width="28" height="22" fill="#121314" stroke="#34383c"/>
+            <rect x="414" y="378" width="28" height="22" fill="#121314" stroke="#34383c"/>
+            <!-- first floor partial infill + insulation -->
+            <rect x="208" y="300" width="56" height="56" fill="url(#hero-bricks)"/>
+            <rect x="272" y="300" width="56" height="56" fill="url(#hero-bricks)"/>
+            <rect x="336" y="300" width="56" height="56" fill="url(#hero-hatch)" stroke="rgba(242,140,40,0.4)"/>
+
+            <!-- slabs -->
+            <rect x="196" y="356" width="278" height="8" fill="url(#hero-fade)" stroke="rgba(255,255,255,0.22)"/>
+            <rect x="196" y="292" width="278" height="8" fill="url(#hero-fade)" stroke="rgba(255,255,255,0.22)"/>
+            <rect x="196" y="228" width="150" height="8" fill="url(#hero-fade)" stroke="rgba(255,255,255,0.22)"/>
+
+            <!-- columns -->
+            <g fill="#2a2d30" stroke="rgba(255,255,255,0.22)">
+              <rect x="200" y="364" width="8" height="56"/>
+              <rect x="264" y="364" width="8" height="56"/>
+              <rect x="328" y="364" width="8" height="56"/>
+              <rect x="392" y="364" width="8" height="56"/>
+              <rect x="460" y="364" width="8" height="56"/>
+              <rect x="200" y="300" width="8" height="56"/>
+              <rect x="264" y="300" width="8" height="56"/>
+              <rect x="328" y="300" width="8" height="56"/>
+              <rect x="392" y="300" width="8" height="56"/>
+              <rect x="460" y="300" width="8" height="56"/>
+              <rect x="200" y="236" width="8" height="56"/>
+              <rect x="264" y="236" width="8" height="56"/>
+              <rect x="328" y="236" width="8" height="56"/>
+            </g>
+
+            <!-- rebar sticking out of top floor -->
+            <path d="M203 228v-18M206 228v-14M267 228v-18M270 228v-14M331 228v-18M334 228v-14M396 292v-20M399 292v-14M463 292v-20M466 292v-14"
+                  stroke="#F28C28" stroke-width="1.5"/>
+
+            <!-- scaffolding -->
+            <g stroke="rgba(255,255,255,0.28)" stroke-width="1.5" fill="none">
+              <path d="M482 420V236M508 420V236"/>
+              <path d="M482 388h26M482 356h26M482 324h26M482 292h26M482 260h26"/>
+              <path d="M482 420l26-32M482 388l26-32M482 356l26-32M482 324l26-32M482 292l26-32"/>
+            </g>
+            <path d="M478 292h34M478 356h34" stroke="#F28C28" stroke-width="3"/>
+
+            <!-- tower crane: mast -->
+            <g stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none">
+              <path d="M110 420V80M130 420V80"/>
+              <polyline points="110,420 130,400 110,380 130,360 110,340 130,320 110,300 130,280 110,260 130,240 110,220 130,200 110,180 130,160 110,140 130,120 110,100 130,80"/>
+            </g>
+            <rect x="98" y="414" width="44" height="10" fill="#2a2d30" stroke="rgba(255,255,255,0.3)"/>
+
+            <!-- crane: jib -->
+            <g stroke="#F28C28" stroke-width="1.5" fill="none">
+              <path d="M40 60h420M40 80h420"/>
+              <polyline points="40,80 60,60 80,80 100,60 120,80 140,60 160,80 180,60 200,80 220,60 240,80 260,60 280,80 300,60 320,80 340,60 360,80 380,60 400,80 420,60 440,80 460,60"/>
+              <path d="M120 60V22M120 22L44 60M120 22L460 60" stroke-width="1.2"/>
+            </g>
+            <rect x="112" y="80" width="18" height="18" fill="#F28C28"/>
+            <rect x="44" y="82" width="40" height="22" fill="#2a2d30" stroke="rgba(255,255,255,0.3)"/>
+            <path d="M48 86h32M48 92h32M48 98h32" stroke="rgba(255,255,255,0.12)"/>
+
+            <!-- crane: trolley, cable, load (sways gently) -->
+            <rect x="352" y="80" width="20" height="6" fill="#F28C28"/>
+            <g class="crane-load">
+              <path d="M362 86v120" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+              <path d="M362 206l-30 14M362 206l30 14" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+              <path d="M358 200h8v8h-8z" fill="#F28C28"/>
+              <rect x="322" y="220" width="80" height="10" fill="#2a2d30" stroke="#F28C28"/>
+              <path d="M330 220v10M346 220v10M362 220v10M378 220v10M394 220v10" stroke="rgba(242,140,40,0.5)"/>
+            </g>
+
+            <!-- dimension line (technical drawing detail) -->
+            <g stroke="rgba(255,255,255,0.25)" stroke-width="1" fill="none">
+              <path d="M196 444h278M196 438v12M474 438v12"/>
+            </g>
+            <rect x="300" y="437" width="70" height="14" fill="#121314"/>
+            <text x="335" y="448" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-family="Oswald, sans-serif" font-size="10" letter-spacing="2">RAPTEN</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Trust strip -->
+      <div class="trust">
+        <div class="container">
+          <ul class="trust__list">
+            <li class="trust__item reveal">
+              <span class="trust__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>
+              </span>
+              <div>
+                <p class="trust__title">Individuální přístup</p>
+                <p class="trust__text">Řešení na míru každé zakázce.</p>
+              </div>
+            </li>
+            <li class="trust__item reveal" style="--d:1">
+              <span class="trust__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17L17 3l4 4L7 21H3z"/><path d="M13 7l4 4M10 10l2 2M7 13l2 2"/></svg>
+              </span>
+              <div>
+                <p class="trust__title">Kvalita a preciznost</p>
+                <p class="trust__text">Správné postupy a čisté detaily.</p>
+              </div>
+            </li>
+            <li class="trust__item reveal" style="--d:2">
+              <span class="trust__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-5"/></svg>
+              </span>
+              <div>
+                <p class="trust__title">Spolehlivost a termíny</p>
+                <p class="trust__text">Domluvené termíny bereme vážně.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= O NÁS ================= -->
+    <section class="section" id="o-nas" aria-labelledby="o-nas-title">
+      <div class="container about__grid">
+        <div>
+          <p class="eyebrow reveal">O nás</p>
+          <h2 class="section-title reveal" id="o-nas-title" style="--d:1; margin-top:1.25rem; margin-bottom:2rem;">
+            Stavební práce <span class="accent">z jedné ruky</span>
+          </h2>
+          <p class="about__text reveal" style="--d:2">
+            Zajišťujeme široké spektrum stavebních prací. Od <strong>přípravy pozemku</strong> a <strong>základových konstrukcí</strong> až po <strong>finální úpravy</strong>.
+            Ke každé zakázce přistupujeme individuálně s důrazem na kvalitu, preciznost a spolehlivost.
+          </p>
+          <p class="about__note reveal" style="--d:3">
+            Můžete se na nás obrátit s dílčí prací i s kompletní realizací – připravíme řešení, které odpovídá vašemu projektu, rozpočtu i časovým možnostem.
+          </p>
+        </div>
+
+        <div class="stages reveal" style="--d:2">
+          <p class="stages__label">Pokryjeme všechny fáze stavby</p>
+          <ol class="stages__list">
+            <li class="stages__item">
+              <span class="stages__dot" aria-hidden="true"></span>
+              <div><p class="stages__name">Příprava pozemku</p><p class="stages__desc">Výkopy, terénní úpravy, bourací práce.</p></div>
+            </li>
+            <li class="stages__item">
+              <span class="stages__dot" aria-hidden="true"></span>
+              <div><p class="stages__name">Základy a konstrukce</p><p class="stages__desc">Armování, betonování, základové desky.</p></div>
+            </li>
+            <li class="stages__item">
+              <span class="stages__dot" aria-hidden="true"></span>
+              <div><p class="stages__name">Hrubá stavba</p><p class="stages__desc">Zdění obvodových stěn, příček a konstrukcí.</p></div>
+            </li>
+            <li class="stages__item">
+              <span class="stages__dot" aria-hidden="true"></span>
+              <div><p class="stages__name">Povrchy a fasáda</p><p class="stages__desc">Omítky, obklady, zateplení a fasádní omítky.</p></div>
+            </li>
+            <li class="stages__item">
+              <span class="stages__dot" aria-hidden="true"></span>
+              <div><p class="stages__name">Venkovní úpravy</p><p class="stages__desc">Zámková dlažba, příjezdové cesty, ploty.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLUŽBY ================= -->
+    <section class="section section--alt" id="sluzby" aria-labelledby="sluzby-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal">Služby</p>
+            <h2 class="section-title reveal" id="sluzby-title" style="--d:1; margin-top:1.25rem;">Co pro vás <span class="accent">postavíme</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--d:2">
+            Osm oblastí stavebních prací, které zajistíme samostatně i jako součást komplexní realizace – od výkopu až po finální povrch.
+          </p>
+        </div>
+
+        <ul class="services__grid">
+          <!-- 01 Zednické práce -->
+          <li class="service reveal">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h40v30H4zM4 19h40M4 29h40M17 9v10M31 9v10M10 19v10M24 19v10M38 19v10M17 29v10M31 29v10"/></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">01</span>
+            </div>
+            <h3 class="service__title">Zednické práce</h3>
+            <ul class="service__list">
+              <li>Zdění obvodových stěn a příček</li>
+              <li>Vyzdívání otvorů a zazdívání</li>
+              <li>Opravy a rekonstrukce zdiva</li>
+              <li>Zděné konstrukce</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Zednické práce">Poptat <span class="sr-only">zednické práce</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+
+          <!-- 02 Betonářské práce -->
+          <li class="service reveal" style="--d:1">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12l22-6 8 20-22 6z"/><path d="M15 10.6l7 19.6M24 8.2l7 19.4"/><path d="M12 32l-4 8h30M22 30l3 10M38 26v14"/><circle cx="10" cy="41" r="2"/></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">02</span>
+            </div>
+            <h3 class="service__title">Betonářské práce</h3>
+            <ul class="service__list">
+              <li>Betonování základů a základových desek</li>
+              <li>Betonování podlah a ploch</li>
+              <li>Realizace betonových schodů</li>
+              <li>Betonování dalších stavebních konstrukcí</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Betonářské práce">Poptat <span class="sr-only">betonářské práce</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+
+          <!-- 03 Omítky a povrchové úpravy -->
+          <li class="service reveal" style="--d:2">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 28h30l4 6H8z"/><path d="M21 28v-8h12V10"/><path d="M29 10h8v6h-8z"/><path d="M40 40H6" stroke-dasharray="3 3"/></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">03</span>
+            </div>
+            <h3 class="service__title">Omítky a povrchové úpravy</h3>
+            <ul class="service__list">
+              <li>Vnitřní a venkovní omítky</li>
+              <li>Štukování stěn a stropů</li>
+              <li>Lepení obkladů a dlažeb</li>
+              <li>Vyrovnávání a opravy povrchů</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Omítky a povrchové úpravy">Poptat <span class="sr-only">omítky a povrchové úpravy</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+
+          <!-- 04 Armovací práce -->
+          <li class="service reveal" style="--d:3">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h40M4 24h40M4 34h40M14 4v40M24 4v40M34 4v40"/><g fill="currentColor" stroke="none"><circle cx="14" cy="14" r="2.5"/><circle cx="24" cy="24" r="2.5"/><circle cx="34" cy="34" r="2.5"/><circle cx="34" cy="14" r="2.5"/><circle cx="14" cy="34" r="2.5"/></g></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">04</span>
+            </div>
+            <h3 class="service__title">Armovací práce</h3>
+            <ul class="service__list">
+              <li>Vázání armatur</li>
+              <li>Ukládání ocelové výztuže</li>
+              <li>Příprava výztuže pro betonování</li>
+              <li>Vyztužování betonových konstrukcí</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Armovací práce">Poptat <span class="sr-only">armovací práce</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+
+          <!-- 05 Pokládka zámkové dlažby -->
+          <li class="service reveal">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8h20l10 32H4z"/><path d="M11.5 16h25M9 24h30M6.5 32h35M24 8v8M17.8 16l-1.3 8M30.2 16l1.3 8M24 24v8M15.2 32l-1.2 8M32.8 32l1.2 8"/></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">05</span>
+            </div>
+            <h3 class="service__title">Pokládka zámkové dlažby</h3>
+            <ul class="service__list">
+              <li>Příprava a úprava podloží</li>
+              <li>Pokládka zámkové dlažby</li>
+              <li>Pokládka obrubníků</li>
+              <li>Realizace chodníků a příjezdových cest</li>
+              <li>Opravy a rekonstrukce dlažeb</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Pokládka zámkové dlažby">Poptat <span class="sr-only">pokládku zámkové dlažby</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+
+          <!-- 06 Fasády a zateplení -->
+          <li class="service reveal" style="--d:1">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v40M12 4v40"/><path d="M16 4h10v40H16z"/><path d="M16 12l10 6M16 22l10 6M16 32l10 6"/><path d="M30 4v40M34 4v40" /><path d="M40 10l4 4M40 22l4 4M40 34l4 4" stroke-linecap="square"/></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">06</span>
+            </div>
+            <h3 class="service__title">Fasády a zateplení</h3>
+            <ul class="service__list">
+              <li>Zateplování fasád</li>
+              <li>Lepení izolačních desek</li>
+              <li>Armovací vrstva s perlinkou</li>
+              <li>Finální fasádní omítky</li>
+              <li>Opravy a renovace fasád</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Fasády a zateplení">Poptat <span class="sr-only">fasády a zateplení</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+
+          <!-- 07 Zemní a bourací práce -->
+          <li class="service reveal" style="--d:2">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 37h22a3 3 0 010 6H5a3 3 0 010-6z"/><path d="M6 37V26h11l4 6v5"/><path d="M17 30l9-16 12 6"/><path d="M38 20l6 7-7 4-3-5z"/></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">07</span>
+            </div>
+            <h3 class="service__title">Zemní a bourací práce</h3>
+            <ul class="service__list">
+              <li>Výkopové práce</li>
+              <li>Příprava terénu</li>
+              <li>Bourání příček a stavebních konstrukcí</li>
+              <li>Odvoz stavební suti</li>
+              <li>Terénní úpravy pozemků</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Zemní a bourací práce">Poptat <span class="sr-only">zemní a bourací práce</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+
+          <!-- 08 Ploty a oplocení -->
+          <li class="service reveal" style="--d:3">
+            <div class="service__top">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 36h40v8H4z"/><path d="M8 36V12l3-4 3 4v24M34 36V12l3-4 3 4v24"/><path d="M14 16h20M14 30h20M18 16v14M22 16v14M26 16v14M30 16v14"/></svg>
+              </span>
+              <span class="service__num" aria-hidden="true">08</span>
+            </div>
+            <h3 class="service__title">Ploty a oplocení</h3>
+            <ul class="service__list">
+              <li>Výstavba zděných plotů</li>
+              <li>Betonování plotových sloupků</li>
+              <li>Montáž plotových polí</li>
+              <li>Výstavba podezdívek</li>
+              <li>Opravy a rekonstrukce oplocení</li>
+            </ul>
+            <a class="service__link" href="#kontakt" data-service="Ploty a oplocení">Poptat <span class="sr-only">ploty a oplocení</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= JAK PRACUJEME ================= -->
+    <section class="section" id="postup" aria-labelledby="postup-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal">Jak pracujeme</p>
+            <h2 class="section-title reveal" id="postup-title" style="--d:1; margin-top:1.25rem;">Jasný postup <span class="accent">bez překvapení</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--d:2">
+            Od prvního kontaktu po předání hotového díla víte, co se děje a co bude následovat.
+          </p>
+        </div>
+
+        <ol class="process__list">
+          <li class="step reveal">
+            <div class="step__marker" data-step="01" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+            </div>
+            <div class="step__body">
+              <h3 class="step__title"><span class="sr-only">Krok 1: </span>Poptávka</h3>
+              <p class="step__text">Ozvěte se nám telefonicky nebo přes formulář. Stačí stručně popsat, co potřebujete, a my se vám ozveme zpět.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--d:1">
+            <div class="step__marker" data-step="02" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17L17 3l4 4L7 21H3z"/><path d="M13 7l2 2M10 10l2 2M7 13l2 2"/></svg>
+            </div>
+            <div class="step__body">
+              <h3 class="step__title"><span class="sr-only">Krok 2: </span>Prohlídka a nacenění</h3>
+              <p class="step__text">Domluvíme se na prohlídce na místě, probereme detaily a připravíme přehlednou cenovou nabídku.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--d:2">
+            <div class="step__marker" data-step="03" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h18v3H3z"/><path d="M5 17a7 7 0 0114 0"/><path d="M10 10V6h4v4"/></svg>
+            </div>
+            <div class="step__body">
+              <h3 class="step__title"><span class="sr-only">Krok 3: </span>Realizace</h3>
+              <p class="step__text">Práce provádíme pečlivě a podle domluveného harmonogramu. O postupu vás průběžně informujeme.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--d:3">
+            <div class="step__marker" data-step="04" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>
+            </div>
+            <div class="step__body">
+              <h3 class="step__title"><span class="sr-only">Krok 4: </span>Předání</h3>
+              <p class="step__text">Hotové dílo společně zkontrolujeme a předáme. Po sobě zanecháme uklizené pracoviště.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PROČ MY ================= -->
+    <section class="section section--alt" id="proc-my" aria-labelledby="proc-my-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal">Proč my</p>
+            <h2 class="section-title reveal" id="proc-my-title" style="--d:1; margin-top:1.25rem;">Na čem <span class="accent">si zakládáme</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--d:2">
+            Pevná stavba stojí na pevných základech. Stejně tak naše spolupráce – na poctivé práci a jasné domluvě.
+          </p>
+        </div>
+
+        <div class="why__grid">
+          <article class="why-card reveal">
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+            </span>
+            <div>
+              <h3 class="why-card__title">Individuální přístup</h3>
+              <p class="why-card__text">Každá stavba je jiná. Řešení navrhujeme podle vašich potřeb, rozpočtu a podmínek na místě – žádné univerzální šablony.</p>
+            </div>
+          </article>
+          <article class="why-card reveal" style="--d:1">
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/><path d="M8 6v12M16 6v12" stroke-dasharray="2 2"/></svg>
+            </span>
+            <div>
+              <h3 class="why-card__title">Kvalita a preciznost</h3>
+              <p class="why-card__text">Dodržujeme technologické postupy, používáme kvalitní materiály a dbáme na detaily, které rozhodují o životnosti stavby.</p>
+            </div>
+          </article>
+          <article class="why-card reveal" style="--d:2">
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+            </span>
+            <div>
+              <h3 class="why-card__title">Spolehlivost a termíny</h3>
+              <p class="why-card__text">Co slíbíme, to dodržíme. Domluvený harmonogram bereme vážně a o případných změnách vás informujeme včas.</p>
+            </div>
+          </article>
+          <article class="why-card reveal" style="--d:3">
+            <span class="why-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            <div>
+              <h3 class="why-card__title">Vše z jedné ruky</h3>
+              <p class="why-card__text">Od výkopu po fasádu i oplocení. Nemusíte koordinovat několik firem – máte jednoho partnera, který za výsledek odpovídá.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-band reveal">
+          <div>
+            <h2 class="cta-band__title">Plánujete stavbu nebo rekonstrukci?</h2>
+            <p class="cta-band__text">Pošlete nám nezávaznou poptávku a domluvíme se na dalším postupu.</p>
+          </div>
+          <a class="btn" href="#kontakt">
+            Nezávazná poptávka
+            <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REFERENCE ================= -->
+    <section class="section" id="reference" aria-labelledby="reference-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal">Reference</p>
+            <h2 class="section-title reveal" id="reference-title" style="--d:1; margin-top:1.25rem;">Naše <span class="accent">realizace</span></h2>
+          </div>
+          <p class="section-lead reveal" style="--d:2">
+            Ukázky z našich staveb – od armování a zdění přes betonáž až po dlažby, ploty a terénní úpravy.
+          </p>
+        </div>
+
+        <!--
+          JAK VLOŽIT FOTKU: do příslušného <figure> přidejte
+            <img class="gallery__img" src="foto/realizace-01.jpg" alt="Popis realizace" loading="lazy" width="1200" height="900">
+          a odstraňte <div class="gallery__placeholder">…</div>. Štítek .gallery__tag lze přejmenovat (např. „Fasáda – rodinný dům").
+        -->
+        <div class="gallery">
+          <figure class="gallery__item gallery__item--wide reveal" style="--d:1">
+            <img class="gallery__img" src="foto/realizace-01.jpg" alt="Hrubá stavba – vázání armatur" loading="lazy" width="1600" height="1200">
+            <figcaption class="gallery__tag">Hrubá stavba – vázání armatur</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" style="--d:2">
+            <img class="gallery__img" src="foto/realizace-02.jpg" alt="Terasa ze zámkové dlažby" loading="lazy" width="1200" height="1600">
+            <figcaption class="gallery__tag">Terasa ze zámkové dlažby</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img class="gallery__img" src="foto/realizace-03.jpg" alt="Zdění příček" loading="lazy" width="1600" height="1200">
+            <figcaption class="gallery__tag">Zdění příček</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" style="--d:1">
+            <img class="gallery__img" src="foto/realizace-04.jpg" alt="Výztuž stropní konstrukce" loading="lazy" width="1204" height="1600">
+            <figcaption class="gallery__tag">Výztuž stropní konstrukce</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" style="--d:2">
+            <img class="gallery__img" src="foto/realizace-05.jpg" alt="Zděný plot z betonových tvárnic" loading="lazy" width="1204" height="1600">
+            <figcaption class="gallery__tag">Zděný plot z betonových tvárnic</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img class="gallery__img" src="foto/realizace-06.jpg" alt="Podepření stropu při betonáži" loading="lazy" width="1204" height="1600">
+            <figcaption class="gallery__tag">Podepření stropu při betonáži</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--wide reveal" style="--d:1">
+            <img class="gallery__img" src="foto/realizace-07.jpg" alt="Zdění vestavby v hale" loading="lazy" width="1600" height="1200">
+            <figcaption class="gallery__tag">Zdění vestavby v hale</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" style="--d:2">
+            <img class="gallery__img" src="foto/realizace-08.jpg" alt="Hydroizolace – natavování pásů" loading="lazy" width="1600" height="1200">
+            <figcaption class="gallery__tag">Hydroizolace – natavování pásů</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img class="gallery__img" src="foto/realizace-09.jpg" alt="Dlažba podél fasády" loading="lazy" width="899" height="1599">
+            <figcaption class="gallery__tag">Dlažba podél fasády</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" style="--d:1">
+            <img class="gallery__img" src="foto/realizace-10.jpg" alt="Zdění otvoru s překladem" loading="lazy" width="1600" height="1200">
+            <figcaption class="gallery__tag">Zdění otvoru s překladem</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" style="--d:2">
+            <img class="gallery__img" src="foto/realizace-11.jpg" alt="Osazení obrubníků" loading="lazy" width="1204" height="1600">
+            <figcaption class="gallery__tag">Osazení obrubníků</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <img class="gallery__img" src="foto/realizace-12.jpg" alt="Terénní úpravy pozemku" loading="lazy" width="1600" height="1200">
+            <figcaption class="gallery__tag">Terénní úpravy pozemku</figcaption>
+          </figure>
+          <figure class="gallery__item reveal" style="--d:1">
+            <img class="gallery__img" src="foto/realizace-13.jpg" alt="Zdění příček na stavbě" loading="lazy" width="1600" height="1200">
+            <figcaption class="gallery__tag">Zdění příček na stavbě</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KONTAKT ================= -->
+    <section class="section section--alt" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container contact__grid">
+        <div>
+          <p class="eyebrow reveal">Kontakt</p>
+          <h2 class="section-title reveal" id="kontakt-title" style="--d:1; margin-top:1.25rem; margin-bottom:1.25rem;">Pojďme <span class="accent">stavět</span></h2>
+          <p class="section-lead reveal" style="--d:2; margin-bottom:2.5rem;">
+            Napište nám, co plánujete. Ozveme se vám, domluvíme prohlídku a připravíme nezávaznou nabídku.
+          </p>
+
+          <ul class="contact-info reveal" style="--d:2">
+            <li class="contact-info__item">
+              <span class="contact-info__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>
+              </span>
+              <div>
+                <span class="contact-info__label">Telefon</span>
+                <!-- PLACEHOLDER: doplnit skutečné telefonní číslo a změnit na <a href="tel:+420…"> -->
+                <span class="contact-info__value">+420 XXX XXX XXX</span>
+              </div>
+            </li>
+            <li class="contact-info__item">
+              <span class="contact-info__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
+              </span>
+              <div>
+                <span class="contact-info__label">E-mail</span>
+                <!-- PLACEHOLDER: info@rapten.cz – ověřit / nahradit skutečnou e-mailovou adresou -->
+                <a class="contact-info__value" href="mailto:info@rapten.cz">info@rapten.cz</a>
+              </div>
+            </li>
+            <li class="contact-info__item">
+              <span class="contact-info__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              </span>
+              <div>
+                <span class="contact-info__label">Oblast působení</span>
+                <!-- PLACEHOLDER: doplnit oblast působení -->
+                <span class="contact-info__value">Doplníme</span>
+              </div>
+            </li>
+            <li class="contact-info__item">
+              <span class="contact-info__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h12l4 4v14H4z"/><path d="M8 11h8M8 15h8M8 7h4"/></svg>
+              </span>
+              <div>
+                <span class="contact-info__label">IČO</span>
+                <!-- PLACEHOLDER: doplnit IČO (případně DIČ a sídlo) -->
+                <span class="contact-info__value">Doplníme</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contact__company reveal" style="--d:3">
+            <strong>Rapten Group s.r.o.</strong>
+            Sídlo a fakturační údaje doplníme.
+          </div>
+        </div>
+
+        <div class="form-card reveal" style="--d:1">
+          <div id="form-wrap">
+            <h3 class="form-card__title">Nezávazná poptávka</h3>
+            <p class="form-card__lead">Pole označená <span style="color:var(--c-accent)">*</span> jsou povinná.</p>
+
+            <!-- Bez backendu: odeslání je zpracováno na straně klienta (viz JS, funkce submitInquiry). -->
+            <form class="form" id="poptavka" novalidate>
+              <div class="form__summary" id="form-summary" role="alert" tabindex="-1"></div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="f-web">Nevyplňujte</label>
+                <input type="text" id="f-web" name="web" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form__row form__row--2">
+                <div class="field" data-field="jmeno">
+                  <label class="field__label" for="f-jmeno">Jméno a příjmení <span class="req" aria-hidden="true">*</span></label>
+                  <input class="field__control" type="text" id="f-jmeno" name="jmeno" autocomplete="name" required minlength="2" aria-describedby="e-jmeno" placeholder="Jan Novák">
+                  <p class="field__error" id="e-jmeno"></p>
+                </div>
+                <div class="field" data-field="telefon">
+                  <label class="field__label" for="f-telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+                  <input class="field__control" type="tel" id="f-telefon" name="telefon" autocomplete="tel" inputmode="tel" required aria-describedby="e-telefon" placeholder="+420 123 456 789">
+                  <p class="field__error" id="e-telefon"></p>
+                </div>
+              </div>
+
+              <div class="form__row form__row--2">
+                <div class="field" data-field="email">
+                  <label class="field__label" for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                  <input class="field__control" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" placeholder="jan.novak@email.cz">
+                  <p class="field__error" id="e-email"></p>
+                </div>
+                <div class="field field--select" data-field="typ">
+                  <label class="field__label" for="f-typ">Typ práce <span class="req" aria-hidden="true">*</span></label>
+                  <select class="field__control" id="f-typ" name="typ" required aria-describedby="e-typ">
+                    <option value="">Vyberte typ práce</option>
+                    <option>Zednické práce</option>
+                    <option>Betonářské práce</option>
+                    <option>Omítky a povrchové úpravy</option>
+                    <option>Armovací práce</option>
+                    <option>Pokládka zámkové dlažby</option>
+                    <option>Fasády a zateplení</option>
+                    <option>Zemní a bourací práce</option>
+                    <option>Ploty a oplocení</option>
+                    <option>Jiné</option>
+                  </select>
+                  <p class="field__error" id="e-typ"></p>
+                </div>
+              </div>
+
+              <div class="field" data-field="zprava">
+                <label class="field__label" for="f-zprava">Zpráva <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="field__control" id="f-zprava" name="zprava" rows="5" required minlength="10" aria-describedby="e-zprava" placeholder="Popište stručně, co plánujete – rozsah prací, lokalitu a představu o termínu."></textarea>
+                <p class="field__error" id="e-zprava"></p>
+              </div>
+
+              <div class="field" data-field="souhlas">
+                <label class="checkbox" for="f-souhlas">
+                  <input type="checkbox" id="f-souhlas" name="souhlas" required aria-describedby="e-souhlas">
+                  <span>Souhlasím se zpracováním osobních údajů za účelem vyřízení mé poptávky. <span class="req" aria-hidden="true" style="color:var(--c-accent)">*</span></span>
+                </label>
+                <p class="field__error" id="e-souhlas"></p>
+              </div>
+
+              <div class="form__footer">
+                <button class="btn btn--primary" type="submit">
+                  Odeslat poptávku
+                  <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+                </button>
+                <p class="form__hint">Poptávka je nezávazná a zdarma.</p>
+              </div>
+            </form>
+          </div>
+
+          <div class="form-success" id="form-success" role="status" aria-live="polite" tabindex="-1">
+            <span class="form-success__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </span>
+            <h3 class="form-success__title">Děkujeme, poptávka je odeslána</h3>
+            <p class="form-success__text">Vaši zprávu jsme přijali. Co nejdříve se vám ozveme a domluvíme další postup.</p>
+            <button class="btn btn--ghost" type="button" id="form-reset">Odeslat další poptávku</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="#uvod" aria-label="Rapten Group – na začátek stránky">
+            <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+            <span class="logo__text" aria-hidden="true">
+              <span class="logo__name">Rapten</span>
+              <span class="logo__sub">Group</span>
+            </span>
+          </a>
+          <p class="footer__about">Rapten Group s.r.o. – stavební práce od přípravy pozemku a základových konstrukcí až po finální úpravy.</p>
+        </div>
+
+        <nav aria-label="Rychlé odkazy">
+          <h2 class="footer__title">Navigace</h2>
+          <ul class="footer__links">
+            <li><a href="#o-nas">O nás</a></li>
+            <li><a href="#sluzby">Služby</a></li>
+            <li><a href="#postup">Jak pracujeme</a></li>
+            <li><a href="#proc-my">Proč my</a></li>
+            <li><a href="#reference">Reference</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer__title">Služby</h2>
+          <ul class="footer__links">
+            <li><a href="#sluzby">Zednické práce</a></li>
+            <li><a href="#sluzby">Betonářské práce</a></li>
+            <li><a href="#sluzby">Omítky a povrchy</a></li>
+            <li><a href="#sluzby">Armovací práce</a></li>
+            <li><a href="#sluzby">Zámková dlažba</a></li>
+            <li><a href="#sluzby">Fasády a zateplení</a></li>
+            <li><a href="#sluzby">Zemní a bourací práce</a></li>
+            <li><a href="#sluzby">Ploty a oplocení</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Kontakt</h2>
+          <ul class="footer__links">
+            <!-- PLACEHOLDER kontaktů – doplnit -->
+            <li>+420 XXX XXX XXX</li>
+            <li><a href="mailto:info@rapten.cz">info@rapten.cz</a></li>
+            <li>IČO: doplníme</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Rapten Group s.r.o. Všechna práva vyhrazena.</p>
+        <a class="to-top" href="#uvod">
+          Nahoru
+          <svg aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var header = document.querySelector('.site-header');
+    var nav = document.getElementById('hlavni-navigace');
+    var toggle = document.querySelector('.menu-toggle');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
+
+    /* ---------- Header: scrolled state ---------- */
+    var ticking = false;
+    function updateHeader() {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateHeader); }
+    }, { passive: true });
+    updateHeader();
+
+    /* ---------- Mobile menu ---------- */
+    var desktopMq = window.matchMedia('(min-width: 1024px)');
+
+    function setMenu(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
+      nav.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+    }
+    function isMenuOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+
+    toggle.addEventListener('click', function () { setMenu(!isMenuOpen()); });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a') && isMenuOpen()) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isMenuOpen()) { setMenu(false); toggle.focus(); }
+    });
+    var onMqChange = function (e) { if (e.matches) setMenu(false); };
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', onMqChange);
+    else desktopMq.addListener(onMqChange);
+
+    /* ---------- Active nav highlighting ---------- */
+    var linkById = {};
+    navLinks.forEach(function (link) {
+      linkById[link.getAttribute('href').slice(1)] = link;
+    });
+    var trackedSections = Object.keys(linkById)
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+
+    function setActive(id) {
+      navLinks.forEach(function (l) {
+        var active = l === linkById[id];
+        l.classList.toggle('is-active', active);
+        if (active) l.setAttribute('aria-current', 'location');
+        else l.removeAttribute('aria-current');
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      trackedSections.forEach(function (s) { sectionObserver.observe(s); });
+
+      // Clear highlight while in hero
+      var hero = document.getElementById('uvod');
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) setActive(null);
+      }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+    }
+
+    /* ---------- Scroll reveal ---------- */
+    var revealEls = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || prefersReducedMotion.matches) {
+      Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('is-visible'); });
+    } else {
+      var revealObserver = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      Array.prototype.forEach.call(revealEls, function (el) { revealObserver.observe(el); });
+    }
+
+    /* ---------- Service "Poptat" → preselect form ---------- */
+    var typSelect = document.getElementById('f-typ');
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('[data-service]');
+      if (!link) return;
+      typSelect.value = link.getAttribute('data-service');
+      clearFieldError('typ');
+    });
+
+    /* ---------- Inquiry form ---------- */
+    var form = document.getElementById('poptavka');
+    var formWrap = document.getElementById('form-wrap');
+    var success = document.getElementById('form-success');
+    var summary = document.getElementById('form-summary');
+    var resetBtn = document.getElementById('form-reset');
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var PHONE_RE = /^(\+|00)?\d{9,15}$/;
+
+    var validators = {
+      jmeno: function (el) {
+        var v = el.value.trim();
+        if (!v) return 'Vyplňte prosím jméno.';
+        if (v.length < 2) return 'Jméno je příliš krátké.';
+        return '';
+      },
+      telefon: function (el) {
+        var v = el.value.trim();
+        if (!v) return 'Vyplňte prosím telefon.';
+        if (!PHONE_RE.test(v.replace(/[\s\-().\/]/g, ''))) return 'Zadejte platné telefonní číslo (např. +420 123 456 789).';
+        return '';
+      },
+      email: function (el) {
+        var v = el.value.trim();
+        if (!v) return 'Vyplňte prosím e-mail.';
+        if (!EMAIL_RE.test(v)) return 'Zadejte platnou e-mailovou adresu.';
+        return '';
+      },
+      typ: function (el) {
+        return el.value ? '' : 'Vyberte prosím typ práce.';
+      },
+      zprava: function (el) {
+        var v = el.value.trim();
+        if (!v) return 'Napište nám prosím, s čím potřebujete pomoci.';
+        if (v.length < 10) return 'Zpráva je příliš krátká – popište prosím poptávku podrobněji.';
+        return '';
+      },
+      souhlas: function (el) {
+        return el.checked ? '' : 'Pro odeslání je potřeba souhlas se zpracováním údajů.';
+      }
+    };
+
+    function fieldWrap(name) { return form.querySelector('[data-field="' + name + '"]'); }
+    function fieldControl(name) { return form.elements[name]; }
+
+    function showFieldError(name, msg) {
+      var wrap = fieldWrap(name);
+      var ctrl = fieldControl(name);
+      var err = document.getElementById('e-' + name);
+      wrap.classList.add('is-invalid');
+      ctrl.setAttribute('aria-invalid', 'true');
+      err.textContent = msg;
+    }
+    function clearFieldError(name) {
+      var wrap = fieldWrap(name);
+      if (!wrap) return;
+      wrap.classList.remove('is-invalid');
+      fieldControl(name).removeAttribute('aria-invalid');
+      document.getElementById('e-' + name).textContent = '';
+    }
+    function validateField(name) {
+      var msg = validators[name](fieldControl(name));
+      if (msg) showFieldError(name, msg); else clearFieldError(name);
+      return !msg;
+    }
+
+    // Live validation: validate on blur once touched, re-validate on input while invalid
+    Object.keys(validators).forEach(function (name) {
+      var ctrl = fieldControl(name);
+      var evt = (ctrl.type === 'checkbox' || ctrl.tagName === 'SELECT') ? 'change' : 'blur';
+      ctrl.addEventListener(evt, function () {
+        if (evt === 'change' || ctrl.value.trim() !== '') validateField(name);
+      });
+      ctrl.addEventListener('input', function () {
+        if (fieldWrap(name).classList.contains('is-invalid')) validateField(name);
+      });
+    });
+
+    function submitInquiry(data) {
+      // Místo pro napojení na backend / e-mailovou službu, např.:
+      // return fetch('/api/poptavka', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      return Promise.resolve(data);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Honeypot – bots fill hidden field
+      if (form.elements.web.value) return;
+
+      var invalid = Object.keys(validators).filter(function (name) { return !validateField(name); });
+
+      if (invalid.length) {
+        summary.textContent = invalid.length === 1
+          ? 'Formulář obsahuje 1 chybu. Zkontrolujte prosím označené pole.'
+          : 'Formulář obsahuje chyby (' + invalid.length + '). Zkontrolujte prosím označená pole.';
+        summary.classList.add('is-visible');
+        fieldControl(invalid[0]).focus();
+        return;
+      }
+      summary.classList.remove('is-visible');
+      summary.textContent = '';
+
+      var data = {
+        jmeno: form.elements.jmeno.value.trim(),
+        telefon: form.elements.telefon.value.trim(),
+        email: form.elements.email.value.trim(),
+        typ: form.elements.typ.value,
+        zprava: form.elements.zprava.value.trim()
+      };
+
+      submitInquiry(data).then(function () {
+        formWrap.hidden = true;
+        success.classList.add('is-visible');
+        success.focus({ preventScroll: true });
+        success.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'center' });
+      });
+    });
+
+    resetBtn.addEventListener('click', function () {
+      form.reset();
+      Object.keys(validators).forEach(clearFieldError);
+      success.classList.remove('is-visible');
+      formWrap.hidden = false;
+      fieldControl('jmeno').focus();
+    });
+  })();
+  </script>
+</body>
+</html>
