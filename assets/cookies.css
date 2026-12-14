@@ -1,0 +1,347 @@
+/* =========================================================
+   COOKIE CONSENT – banner + settings dialog
+   Shared by index.html, ochrana-osobnich-udaju.html, zasady-cookies.html.
+   Uses the site design tokens (with fallbacks, so it also works standalone).
+   ========================================================= */
+
+.ck-banner,
+.ck-modal {
+  --ck-bg: var(--c-bg-2, #1b1d1f);
+  --ck-bg-2: var(--c-bg-3, #2a2d30);
+  --ck-bg-3: var(--c-bg-4, #34383c);
+  --ck-line: var(--c-line, rgba(255, 255, 255, 0.08));
+  --ck-line-strong: var(--c-line-strong, rgba(255, 255, 255, 0.16));
+  --ck-text: var(--c-text, #ecebe7);
+  --ck-muted: var(--c-text-muted, #a9adb1);
+  --ck-dim: var(--c-text-dim, #8a8f94);
+  --ck-accent: var(--c-accent, #f28c28);
+  --ck-accent-ink: var(--c-accent-ink, #121314);
+  --ck-head: var(--f-head, "Oswald", "Arial Narrow", sans-serif);
+  --ck-body: var(--f-body, "Inter", system-ui, sans-serif);
+  --ck-ease: var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+  --ck-hazard: repeating-linear-gradient(-45deg, var(--ck-accent) 0 8px, transparent 8px 16px);
+  font-family: var(--ck-body);
+  color: var(--ck-text);
+}
+.ck-banner *, .ck-modal * { box-sizing: border-box; }
+
+/* ---------- Banner ---------- */
+.ck-banner {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 90;
+  padding: 0 0 env(safe-area-inset-bottom);
+  background: rgba(27, 29, 31, 0.97);
+  border-top: 1px solid var(--ck-line-strong);
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.45);
+  max-height: 85vh;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.35s var(--ck-ease), transform 0.35s var(--ck-ease), visibility 0s linear 0.35s;
+}
+.ck-banner::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0;
+  width: min(240px, 40%);
+  height: 4px;
+  background: var(--ck-hazard);
+}
+.ck-banner.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s var(--ck-ease), transform 0.35s var(--ck-ease), visibility 0s;
+}
+.ck-banner:focus { outline: none; }
+.ck-banner__inner {
+  width: 100%;
+  max-width: var(--container, 1240px);
+  margin-inline: auto;
+  padding: 1.25rem var(--gutter, 1.25rem) 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 960px) {
+  .ck-banner__inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 1.5rem;
+  }
+}
+.ck-banner__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--ck-head);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ck-banner__text {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ck-muted);
+}
+.ck-banner__text a,
+.ck-modal a {
+  color: var(--ck-text);
+  text-decoration: underline;
+  text-decoration-color: var(--ck-accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ck-banner__text a:hover,
+.ck-modal a:hover { color: var(--ck-accent); }
+
+/* ---------- Buttons (all three equally prominent) ---------- */
+.ck-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+/* Narrow phones: two buttons side by side, third full width – keeps the banner short */
+@media (min-width: 340px) {
+  .ck-actions { grid-template-columns: 1fr 1fr; }
+  .ck-actions > :last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 560px) {
+  .ck-actions { grid-template-columns: repeat(3, 1fr); }
+  .ck-actions > :last-child { grid-column: auto; }
+}
+@media (min-width: 960px) { .ck-banner .ck-actions { grid-template-columns: repeat(3, auto); } }
+
+.ck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ck-accent);
+  border-radius: var(--radius, 2px);
+  background: var(--ck-bg-2);
+  color: var(--ck-text);
+  font-family: var(--ck-head);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.ck-btn:hover { background: var(--ck-accent); color: var(--ck-accent-ink); }
+.ck-btn:active { transform: translateY(1px); }
+.ck-btn:focus-visible,
+.ck-close:focus-visible,
+.ck-switch input:focus-visible + .ck-switch__track {
+  outline: 2px solid var(--ck-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Settings dialog ---------- */
+.ck-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s var(--ck-ease), visibility 0s linear 0.3s;
+}
+@media (min-width: 640px) {
+  .ck-modal { align-items: center; padding: 1.5rem; }
+}
+.ck-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s var(--ck-ease), visibility 0s;
+}
+.ck-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 9, 10, 0.72);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.ck-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem var(--gutter, 1.25rem) calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--ck-bg);
+  border: 1px solid var(--ck-line-strong);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  transform: translate3d(0, 24px, 0);
+  transition: transform 0.35s var(--ck-ease);
+}
+@media (min-width: 640px) {
+  .ck-modal__panel { padding: 2rem 2.25rem; }
+}
+.ck-modal.is-open .ck-modal__panel { transform: none; }
+.ck-modal__panel::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 120px; height: 4px;
+  background: var(--ck-hazard);
+}
+.ck-modal__panel:focus { outline: none; }
+.ck-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ck-modal__title {
+  margin: 0;
+  font-family: var(--ck-head);
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.ck-modal__intro {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ck-muted);
+}
+.ck-close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  margin: -0.5rem -0.5rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius, 2px);
+  background: none;
+  color: var(--ck-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.ck-close:hover { color: var(--ck-accent); }
+.ck-close svg { width: 20px; height: 20px; }
+
+.ck-cats {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ck-line);
+}
+.ck-cat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1.25rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--ck-line);
+}
+.ck-cat__name {
+  font-family: var(--ck-head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ck-cat__desc {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ck-muted);
+}
+.ck-cat__state {
+  display: block;
+  font-family: var(--ck-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ck-dim);
+}
+
+/* Toggle switch – native checkbox, visually restyled */
+.ck-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 52px; height: 30px;
+}
+.ck-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.ck-switch input:disabled { cursor: not-allowed; }
+.ck-switch__track {
+  position: relative;
+  width: 100%; height: 100%;
+  border: 1px solid var(--ck-line-strong);
+  border-radius: 999px;
+  background: var(--ck-bg-3);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.ck-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--ck-text);
+  transition: transform 0.2s var(--ck-ease), background-color 0.2s;
+}
+.ck-switch input:checked + .ck-switch__track { background: var(--ck-accent); border-color: var(--ck-accent); }
+.ck-switch input:checked + .ck-switch__track::after { transform: translateX(22px); background: var(--ck-accent-ink); }
+.ck-switch input:disabled + .ck-switch__track { opacity: 0.55; }
+
+body.ck-lock { overflow: hidden; }
+
+/* Footer trigger ("Nastavení cookies") rendered as a link-like button */
+.ck-link-btn {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.ck-link-btn:hover { color: var(--c-accent, #f28c28); }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ck-banner, .ck-banner.is-open,
+  .ck-modal, .ck-modal.is-open,
+  .ck-modal__panel,
+  .ck-switch__track, .ck-switch__track::after,
+  .ck-btn { transition: none; }
+  .ck-banner, .ck-modal__panel { transform: none; }
+}
+
+/* Focus fallback target after the banner closes – no visible ring on <main> */
+main[tabindex="-1"]:focus { outline: none; }

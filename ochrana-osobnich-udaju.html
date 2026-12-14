@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<!--
+  TODO PLACEHOLDER – před zveřejněním doplnit (v textu zvýrazněno oranžově, třída .ph):
+  - [doplnit sídlo]            – adresa sídla dle obchodního rejstříku
+  - [doplnit IČO]              – IČO
+  - [doplnit DIČ]              – DIČ, případně odstranit, pokud firma není plátcem DPH
+  - [doplnit krajským/městským soudem] – rejstříkový soud, např. „Krajským soudem v Hradci Králové“
+  - vložka [doplnit]           – číslo vložky v obchodním rejstříku, oddíl C
+  - [doplnit telefon] / +420 XXX XXX XXX – kontaktní telefon (text i patička)
+  - [ověřit e-mail]            – ověřit, že info@rapten.cz je skutečná adresa pro žádosti dle GDPR (jinak nahradit)
+  Poznámka: formulář na webu zatím nemá backend. Pokud se napojí na externí službu
+  (např. Formspree, Web3Forms, e-mailový server), doplnit ji do kapitoly „Příjemci a zpracovatelé“
+  a případně „Předávání do třetích zemí“.
+-->
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zásady ochrany osobních údajů – Rapten Group s.r.o.</title>
+  <meta name="claude:search" content="Zásady ochrany osobních údajů stavební firmy Rapten Group s.r.o. podle GDPR a zákona č. 110/2019 Sb. Stránka popisuje, jaké údaje firma zpracovává z poptávkového formuláře a komunikace, na jakém právním základě, jak dlouho je uchovává a komu je předává. Obsahuje také práva subjektů údajů a kontakt na Úřad pro ochranu osobních údajů.">
+  <meta name="description" content="Jak Rapten Group s.r.o. zpracovává osobní údaje z poptávek, komunikace a smluv: účely, právní základy, doba uložení, příjemci a vaše práva podle GDPR.">
+  <meta name="theme-color" content="#121314">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Rapten Group s.r.o.">
+  <meta property="og:title" content="Zásady ochrany osobních údajů – Rapten Group s.r.o.">
+  <meta property="og:description" content="Jak zpracováváme osobní údaje z poptávek, komunikace a smluv a jaká máte práva podle GDPR.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23121314'/%3E%3Cpath fill='%23F28C28' d='M7 6h6v28H7zM15 6h12l6 6v5l-6 6H15v-5h10l2-2v-3l-2-2H15zM19 25h7l8 9h-7z'/%3E%3C/svg%3E">
+
+  <!-- Fonts (self-hosted) -->
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="assets/legal.css">
+
+  <!-- Cookie consent -->
+  <link rel="stylesheet" href="assets/cookies.css">
+  <script src="assets/cookies.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 40 40">
+        <path fill="currentColor" d="M7 6h6v28H7zM15 6h12l6 6v5l-6 6H15v-5h10l2-2v-3l-2-2H15zM19 25h7l8 9h-7z"/>
+      </symbol>
+      <symbol id="i-arrow-back" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M20 12H5M11 6l-6 6 6 6"/>
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M12 20V5M6 11l6-6 6 6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Rapten Group – úvodní stránka">
+        <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+        <span class="logo__text" aria-hidden="true">
+          <span class="logo__name">Rapten</span>
+          <span class="logo__sub">Group</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Hlavní navigace">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#o-nas">O nás</a></li>
+          <li><a class="nav__link" href="index.html#sluzby">Služby</a></li>
+          <li><a class="nav__link" href="index.html#postup">Jak pracujeme</a></li>
+          <li><a class="nav__link" href="index.html#proc-my">Proč my</a></li>
+          <li><a class="nav__link" href="index.html#reference">Reference</a></li>
+          <li><a class="nav__link" href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--ghost header-back" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="#i-arrow-back"/></svg>
+          Zpět na web
+        </a>
+        <a class="btn" href="index.html#kontakt">Poptávka</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <section class="legal-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Právní informace</p>
+        <h1 class="legal-hero__title" id="page-title">Zásady ochrany <span class="accent">osobních údajů</span></h1>
+        <p class="legal-hero__meta">
+          <span>Účinné od: <strong><time datetime="2026-12-14">14. 12. 2026</time></strong></span>
+          <span>Správce: <strong>Rapten Group s.r.o.</strong></span>
+        </p>
+      </div>
+    </section>
+
+    <div class="container legal">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 class="toc__title" id="toc-title">Obsah</h2>
+        <ol class="toc__list">
+          <li><a href="#spravce">Správce osobních údajů</a></li>
+          <li><a href="#udaje">Jaké údaje zpracováváme</a></li>
+          <li><a href="#ucely">Účely a právní základy</a></li>
+          <li><a href="#doba">Doba uložení</a></li>
+          <li><a href="#prijemci">Příjemci a zpracovatelé</a></li>
+          <li><a href="#tretizeme">Předávání mimo EU</a></li>
+          <li><a href="#hosting">Hosting a technické záznamy</a></li>
+          <li><a href="#cookies">Cookies</a></li>
+          <li><a href="#profilovani">Automatizované rozhodování</a></li>
+          <li><a href="#prava">Vaše práva</a></li>
+          <li><a href="#stiznost">Stížnost u dozorového úřadu</a></li>
+          <li><a href="#ucinnost">Změny a účinnost</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose" aria-labelledby="page-title">
+        <p class="lead">
+          Vážíme si vaší důvěry. Na této stránce vysvětlujeme, jak společnost Rapten Group s.r.o. zpracovává
+          osobní údaje, když nás poptáváte, komunikujete s námi nebo s námi uzavřete smlouvu.
+        </p>
+        <p>
+          Zpracování se řídí nařízením Evropského parlamentu a Rady (EU) 2016/679 o ochraně fyzických osob
+          v souvislosti se zpracováním osobních údajů (obecné nařízení o ochraně osobních údajů, dále jen „GDPR“)
+          a zákonem č. 110/2019 Sb., o zpracování osobních údajů.
+        </p>
+
+        <section id="spravce" aria-labelledby="h-spravce">
+          <h2 id="h-spravce"><span class="num">01</span>Správce osobních údajů</h2>
+          <p>Správcem vašich osobních údajů je:</p>
+          <div class="card">
+            <strong>Rapten Group s.r.o.</strong>
+            Sídlo: <span class="ph">[doplnit sídlo]</span><br>
+            IČO: <span class="ph">[doplnit IČO]</span>, DIČ: <span class="ph">[doplnit DIČ]</span><br>
+            Zapsaná v obchodním rejstříku vedeném <span class="ph">[doplnit krajským/městským soudem]</span>, oddíl C, vložka <span class="ph">[doplnit]</span>
+          </div>
+          <p>
+            <strong>Kontakt pro otázky ochrany osobních údajů:</strong><br>
+            E-mail: <a href="mailto:info@rapten.cz">info@rapten.cz</a> <span class="ph">[ověřit e-mail]</span><br>
+            Telefon: <span class="ph">[doplnit telefon]</span><br>
+            Poštou na adresu sídla.
+          </p>
+          <p>
+            Správce nejmenoval pověřence pro ochranu osobních údajů, protože mu tato povinnost podle čl. 37 GDPR nevzniká.
+          </p>
+        </section>
+
+        <section id="udaje" aria-labelledby="h-udaje">
+          <h2 id="h-udaje"><span class="num">02</span>Jaké údaje zpracováváme</h2>
+          <p>Zpracováváme pouze údaje, které nám sami poskytnete, nebo které vzniknou při naší spolupráci:</p>
+          <ul>
+            <li>
+              <strong>Z poptávkového formuláře:</strong> jméno a příjmení, telefon, e-mail, typ požadované práce
+              a obsah vaší zprávy (např. rozsah prací, lokalita, představa o termínu).
+            </li>
+            <li>
+              <strong>Z komunikace e-mailem nebo telefonem:</strong> kontaktní údaje a obsah komunikace, včetně
+              případných příloh (fotografie, výkresy, technické podklady).
+            </li>
+            <li>
+              <strong>V rámci smlouvy:</strong> identifikační a fakturační údaje (jméno nebo obchodní firma, adresa,
+              IČO a DIČ, je-li přiděleno, adresa místa plnění, bankovní spojení) a údaje o průběhu zakázky.
+            </li>
+          </ul>
+          <p>
+            Poskytnutí údajů je dobrovolné. Bez kontaktních údajů a popisu poptávky však nemůžeme vaši poptávku
+            vyřídit ani připravit nabídku. Fakturační údaje jsou nezbytné pro uzavření smlouvy a splnění
+            našich zákonných povinností.
+          </p>
+          <p>Nezpracováváme zvláštní kategorie osobních údajů (např. údaje o zdraví) a nepožadujeme je.</p>
+        </section>
+
+        <section id="ucely" aria-labelledby="h-ucely">
+          <h2 id="h-ucely"><span class="num">03</span>Účely a právní základy</h2>
+          <p>Každé zpracování musí mít účel a právní základ podle čl. 6 odst. 1 GDPR:</p>
+          <dl>
+            <div>
+              <dt>Vyřízení poptávky a jednání o smlouvě</dt>
+              <dd>
+                Odpověď na poptávku, domluva prohlídky, příprava nabídky a jednání před uzavřením smlouvy.
+                <br><span class="basis">Čl. 6 odst. 1 písm. b) GDPR – kroky před uzavřením smlouvy na vaši žádost</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Plnění smlouvy</dt>
+              <dd>
+                Realizace stavebních prací, komunikace během zakázky, předání díla, vyřízení reklamací.
+                <br><span class="basis">Čl. 6 odst. 1 písm. b) GDPR – plnění smlouvy</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Účetní a daňové povinnosti</dt>
+              <dd>
+                Vystavení a archivace faktur a dalších účetních a daňových dokladů.
+                <br><span class="basis">Čl. 6 odst. 1 písm. c) GDPR – plnění právní povinnosti</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Ochrana právních nároků</dt>
+              <dd>
+                Uplatnění, výkon nebo obhajoba našich právních nároků (např. při sporu o provedení díla).
+                <br><span class="basis">Čl. 6 odst. 1 písm. f) GDPR – oprávněný zájem</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Volitelné cookies</dt>
+              <dd>
+                Analytické a marketingové cookies – pouze pokud je v budoucnu zavedeme a vy k nim udělíte souhlas.
+                <br><span class="basis">Čl. 6 odst. 1 písm. a) GDPR – souhlas</span>
+              </dd>
+            </div>
+          </dl>
+          <p class="note">
+            Zaškrtávací pole ve formuláři slouží k potvrzení, že jste se s těmito zásadami seznámili.
+            Nejde o souhlas se zpracováním – údaje z poptávky zpracováváme proto, že jsou nutné k jejímu
+            vyřízení na vaši žádost (čl. 6 odst. 1 písm. b) GDPR).
+          </p>
+        </section>
+
+        <section id="doba" aria-labelledby="h-doba">
+          <h2 id="h-doba"><span class="num">04</span>Doba uložení</h2>
+          <p>Osobní údaje uchováváme jen po dobu nezbytnou pro daný účel:</p>
+          <ul>
+            <li>
+              <strong>Poptávky, které nevedou k uzavření smlouvy,</strong> uchováváme nejdéle 1 rok od poslední
+              komunikace, abychom mohli navázat na případný pozdější zájem. Poté je vymažeme.
+            </li>
+            <li>
+              <strong>Účetní a daňové doklady</strong> uchováváme po dobu stanovenou právními předpisy, tedy 10 let
+              (zejména zákon č. 563/1991 Sb., o účetnictví, a zákon č. 235/2004 Sb., o dani z přidané hodnoty).
+            </li>
+            <li>
+              <strong>Smluvní dokumentaci a komunikaci k zakázce</strong> uchováváme po dobu trvání smlouvy
+              a následně po dobu promlčecích lhůt podle zákona č. 89/2012 Sb., občanský zákoník, během nichž
+              může být uplatněn nárok ze smlouvy (včetně nároků z vad díla).
+            </li>
+            <li>
+              <strong>Volbu souhlasu s cookies</strong> uchováváme ve vašem prohlížeči do jejího odvolání nebo smazání.
+            </li>
+          </ul>
+        </section>
+
+        <section id="prijemci" aria-labelledby="h-prijemci">
+          <h2 id="h-prijemci"><span class="num">05</span>Příjemci a zpracovatelé</h2>
+          <p>
+            Vaše údaje neprodáváme ani je nepředáváme třetím stranám pro jejich marketing. Přístup k nim mají
+            pouze naši pracovníci a v nezbytném rozsahu tito zpracovatelé, kteří pro nás zajišťují služby
+            a jsou vázáni smlouvou a povinností mlčenlivosti:
+          </p>
+          <ul>
+            <li><strong>Poskytovatel hostingu webu</strong> – GitHub, Inc. (služba GitHub Pages).</li>
+            <li><strong>Poskytovatel e-mailových služeb</strong> – pro přijímání a odesílání e-mailové komunikace.</li>
+            <li><strong>Externí účetní</strong> – pro vedení účetnictví a daňovou agendu.</li>
+            <li><strong>IT dodavatel</strong> – pro správu a údržbu webu a technických systémů.</li>
+          </ul>
+          <p>
+            Údaje můžeme dále předat orgánům veřejné moci (např. finančnímu úřadu, soudu), pokud nám to ukládá zákon.
+          </p>
+        </section>
+
+        <section id="tretizeme" aria-labelledby="h-tretizeme">
+          <h2 id="h-tretizeme"><span class="num">06</span>Předávání mimo EU</h2>
+          <p>
+            Poskytovatel hostingu GitHub, Inc. sídlí v USA. Předání údajů do USA probíhá na základě rozhodnutí
+            Evropské komise o odpovídající ochraně podle rámce <strong>EU–US Data Privacy Framework</strong>,
+            ke kterému je GitHub, Inc. (prostřednictvím společnosti Microsoft Corporation) certifikován.
+          </p>
+          <p>Jinak vaše údaje mimo Evropský hospodářský prostor nepředáváme.</p>
+        </section>
+
+        <section id="hosting" aria-labelledby="h-hosting">
+          <h2 id="h-hosting"><span class="num">07</span>Hosting a technické záznamy</h2>
+          <p>
+            Web je provozován na službě GitHub Pages. Při každé návštěvě webu může poskytovatel hostingu
+            zaznamenávat technické údaje, zejména <strong>IP adresu</strong> návštěvníka, datum a čas požadavku
+            a údaje o prohlížeči. Tyto záznamy slouží k zajištění bezpečnosti a spolehlivého provozu služby
+            (např. ochraně proti útokům) a zpracovává je GitHub podle svých zásad ochrany osobních údajů.
+          </p>
+          <p>
+            K těmto záznamům nemáme běžně přístup a nevyužíváme je k identifikaci návštěvníků ani k měření
+            návštěvnosti. Právním základem je náš oprávněný zájem na bezpečném provozu webu
+            (čl. 6 odst. 1 písm. f) GDPR).
+          </p>
+          <p>
+            Web nenačítá žádné externí služby – písma, styly i skripty jsou uloženy přímo na našem webu.
+          </p>
+        </section>
+
+        <section id="cookies" aria-labelledby="h-cookies">
+          <h2 id="h-cookies"><span class="num">08</span>Cookies</h2>
+          <p>
+            Web používá pouze technicky nezbytné úložiště v prohlížeči, které si pamatuje vaši volbu ohledně cookies.
+            Analytické a marketingové cookies zatím nepoužíváme; pokud je zavedeme, spustíme je jen s vaším souhlasem.
+            Podrobnosti najdete v <a href="zasady-cookies.html">Zásadách používání cookies</a>.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn--ghost" type="button" data-cookie-settings>Nastavení cookies</button>
+          </div>
+        </section>
+
+        <section id="profilovani" aria-labelledby="h-profilovani">
+          <h2 id="h-profilovani"><span class="num">09</span>Automatizované rozhodování</h2>
+          <p>
+            Při zpracování osobních údajů nedochází k automatizovanému individuálnímu rozhodování ani
+            k profilování ve smyslu čl. 22 GDPR. O každé poptávce rozhoduje člověk.
+          </p>
+        </section>
+
+        <section id="prava" aria-labelledby="h-prava">
+          <h2 id="h-prava"><span class="num">10</span>Vaše práva</h2>
+          <p>V souvislosti se zpracováním osobních údajů máte tato práva:</p>
+          <ul>
+            <li><strong>Právo na přístup</strong> – zjistit, zda a jaké údaje o vás zpracováváme, a získat jejich kopii (čl. 15 GDPR).</li>
+            <li><strong>Právo na opravu</strong> – požádat o opravu nepřesných nebo doplnění neúplných údajů (čl. 16 GDPR).</li>
+            <li><strong>Právo na výmaz</strong> – požádat o vymazání údajů, pokud již nejsou potřeba nebo pro jejich zpracování nemáme právní důvod (čl. 17 GDPR).</li>
+            <li><strong>Právo na omezení zpracování</strong> – např. po dobu ověřování přesnosti údajů (čl. 18 GDPR).</li>
+            <li><strong>Právo na přenositelnost</strong> – získat údaje, které jste nám poskytli, ve strukturovaném, strojově čitelném formátu (čl. 20 GDPR).</li>
+            <li><strong>Právo vznést námitku</strong> – proti zpracování založenému na oprávněném zájmu (čl. 21 GDPR).</li>
+            <li><strong>Právo odvolat souhlas</strong> – kdykoli, pokud je zpracování založeno na souhlasu; odvoláním není dotčena zákonnost dřívějšího zpracování (čl. 7 odst. 3 GDPR). Souhlas s cookies změníte v <button class="ck-link-btn" type="button" data-cookie-settings>nastavení cookies</button>.</li>
+          </ul>
+          <p>
+            Svá práva můžete uplatnit e-mailem na <a href="mailto:info@rapten.cz">info@rapten.cz</a>
+            <span class="ph">[ověřit e-mail]</span> nebo poštou na adrese sídla. Na žádost odpovíme bez zbytečného
+            odkladu, nejpozději do 1 měsíce od jejího obdržení; ve výjimečných případech lze lhůtu prodloužit
+            o další 2 měsíce, o čemž vás budeme informovat. Před vyřízením můžeme ověřit vaši totožnost.
+          </p>
+        </section>
+
+        <section id="stiznost" aria-labelledby="h-stiznost">
+          <h2 id="h-stiznost"><span class="num">11</span>Stížnost u dozorového úřadu</h2>
+          <p>
+            Pokud se domníváte, že zpracováním vašich údajů porušujeme právní předpisy, máte právo podat stížnost
+            u dozorového úřadu. Budeme rádi, když se nejprve obrátíte na nás – pokusíme se vše vyřešit.
+          </p>
+          <div class="card">
+            <strong>Úřad pro ochranu osobních údajů</strong>
+            Pplk. Sochora 27, 170 00 Praha 7<br>
+            <a href="https://www.uoou.gov.cz" rel="noopener">www.uoou.gov.cz</a>
+          </div>
+        </section>
+
+        <section id="ucinnost" aria-labelledby="h-ucinnost">
+          <h2 id="h-ucinnost"><span class="num">12</span>Změny a účinnost</h2>
+          <p>
+            Tyto zásady můžeme aktualizovat, například při zavedení nové služby nebo změně právních předpisů.
+            Aktuální znění je vždy zveřejněno na této stránce.
+          </p>
+          <p>Tyto zásady jsou účinné od <strong><time datetime="2026-12-14">14. 12. 2026</time></strong>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Rapten Group – úvodní stránka">
+            <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+            <span class="logo__text" aria-hidden="true">
+              <span class="logo__name">Rapten</span>
+              <span class="logo__sub">Group</span>
+            </span>
+          </a>
+          <p class="footer__about">Rapten Group s.r.o. – stavební práce od přípravy pozemku a základových konstrukcí až po finální úpravy.</p>
+        </div>
+
+        <nav aria-label="Rychlé odkazy">
+          <h2 class="footer__title">Navigace</h2>
+          <ul class="footer__links">
+            <li><a href="index.html#o-nas">O nás</a></li>
+            <li><a href="index.html#sluzby">Služby</a></li>
+            <li><a href="index.html#postup">Jak pracujeme</a></li>
+            <li><a href="index.html#proc-my">Proč my</a></li>
+            <li><a href="index.html#reference">Reference</a></li>
+            <li><a href="index.html#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer__title">Služby</h2>
+          <ul class="footer__links">
+            <li><a href="index.html#sluzby">Zednické práce</a></li>
+            <li><a href="index.html#sluzby">Betonářské práce</a></li>
+            <li><a href="index.html#sluzby">Omítky a povrchy</a></li>
+            <li><a href="index.html#sluzby">Armovací práce</a></li>
+            <li><a href="index.html#sluzby">Zámková dlažba</a></li>
+            <li><a href="index.html#sluzby">Fasády a zateplení</a></li>
+            <li><a href="index.html#sluzby">Zemní a bourací práce</a></li>
+            <li><a href="index.html#sluzby">Ploty a oplocení</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Kontakt</h2>
+          <ul class="footer__links">
+            <!-- PLACEHOLDER kontaktů – doplnit -->
+            <li><span class="ph">+420 XXX XXX XXX</span></li>
+            <li><a href="mailto:info@rapten.cz">info@rapten.cz</a></li>
+            <li>IČO: <span class="ph">[doplnit IČO]</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <div class="footer__ident">
+          <h2 class="footer__title">Identifikace podnikatele</h2>
+          <p>
+            <strong>Rapten Group s.r.o.</strong><br>
+            Sídlo: <span class="ph">[doplnit sídlo]</span><br>
+            IČO: <span class="ph">[doplnit IČO]</span>, DIČ: <span class="ph">[doplnit DIČ]</span><br>
+            Společnost zapsaná v obchodním rejstříku vedeném <span class="ph">[doplnit krajským/městským soudem]</span>, oddíl C, vložka <span class="ph">[doplnit]</span>.
+          </p>
+        </div>
+        <nav aria-label="Právní informace">
+          <h2 class="footer__title">Právní informace</h2>
+          <ul class="footer__links">
+            <li><a href="ochrana-osobnich-udaju.html" aria-current="page">Ochrana osobních údajů</a></li>
+            <li><a href="zasady-cookies.html">Zásady cookies</a></li>
+            <li><button class="ck-link-btn" type="button" data-cookie-settings>Nastavení cookies</button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Rapten Group s.r.o. Všechna práva vyhrazena.</p>
+        <a class="to-top" href="#top">
+          Nahoru
+          <svg aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

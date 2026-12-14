@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<!--
+  TODO PLACEHOLDER – před zveřejněním doplnit (v textu zvýrazněno oranžově, třída .ph):
+  - [doplnit sídlo]            – adresa sídla dle obchodního rejstříku (patička)
+  - [doplnit IČO]              – IČO (patička)
+  - [doplnit DIČ]              – DIČ, případně odstranit, pokud firma není plátcem DPH (patička)
+  - [doplnit krajským/městským soudem] – rejstříkový soud (patička)
+  - vložka [doplnit]           – číslo vložky v obchodním rejstříku, oddíl C (patička)
+  - +420 XXX XXX XXX           – kontaktní telefon (patička)
+  - [ověřit e-mail]            – ověřit adresu info@rapten.cz
+  Poznámka: při zavedení analytických/marketingových nástrojů doplnit jejich cookies do tabulky
+  a načítat je jen přes window.raptenConsent (viz assets/cookies.js).
+-->
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zásady používání cookies – Rapten Group s.r.o.</title>
+  <meta name="claude:search" content="Zásady používání cookies na webu stavební firmy Rapten Group s.r.o. Stránka vysvětluje, co jsou cookies a localStorage, a uvádí tabulku jediného používaného nezbytného úložiště pro uložení volby souhlasu. Popisuje právní základ podle zákona o elektronických komunikacích a GDPR, změnu souhlasu a mazání cookies v prohlížeči.">
+  <meta name="description" content="Jaké cookies a úložiště v prohlížeči používá web Rapten Group s.r.o., na jakém právním základě a jak můžete svůj souhlas změnit nebo cookies smazat.">
+  <meta name="theme-color" content="#121314">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Rapten Group s.r.o.">
+  <meta property="og:title" content="Zásady používání cookies – Rapten Group s.r.o.">
+  <meta property="og:description" content="Jaké cookies a úložiště v prohlížeči web používá a jak můžete změnit svůj souhlas.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23121314'/%3E%3Cpath fill='%23F28C28' d='M7 6h6v28H7zM15 6h12l6 6v5l-6 6H15v-5h10l2-2v-3l-2-2H15zM19 25h7l8 9h-7z'/%3E%3C/svg%3E">
+
+  <!-- Fonts (self-hosted) -->
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="assets/legal.css">
+
+  <!-- Cookie consent -->
+  <link rel="stylesheet" href="assets/cookies.css">
+  <script src="assets/cookies.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-logo" viewBox="0 0 40 40">
+        <path fill="currentColor" d="M7 6h6v28H7zM15 6h12l6 6v5l-6 6H15v-5h10l2-2v-3l-2-2H15zM19 25h7l8 9h-7z"/>
+      </symbol>
+      <symbol id="i-arrow-back" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M20 12H5M11 6l-6 6 6 6"/>
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="M12 20V5M6 11l6-6 6 6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Rapten Group – úvodní stránka">
+        <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+        <span class="logo__text" aria-hidden="true">
+          <span class="logo__name">Rapten</span>
+          <span class="logo__sub">Group</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Hlavní navigace">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#o-nas">O nás</a></li>
+          <li><a class="nav__link" href="index.html#sluzby">Služby</a></li>
+          <li><a class="nav__link" href="index.html#postup">Jak pracujeme</a></li>
+          <li><a class="nav__link" href="index.html#proc-my">Proč my</a></li>
+          <li><a class="nav__link" href="index.html#reference">Reference</a></li>
+          <li><a class="nav__link" href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--ghost header-back" href="index.html">
+          <svg aria-hidden="true" focusable="false"><use href="#i-arrow-back"/></svg>
+          Zpět na web
+        </a>
+        <a class="btn" href="index.html#kontakt">Poptávka</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <section class="legal-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow">Právní informace</p>
+        <h1 class="legal-hero__title" id="page-title">Zásady používání <span class="accent">cookies</span></h1>
+        <p class="legal-hero__meta">
+          <span>Účinné od: <strong><time datetime="2026-12-14">14. 12. 2026</time></strong></span>
+          <span>Provozovatel: <strong>Rapten Group s.r.o.</strong></span>
+        </p>
+      </div>
+    </section>
+
+    <div class="container legal">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 class="toc__title" id="toc-title">Obsah</h2>
+        <ol class="toc__list">
+          <li><a href="#co-jsou-cookies">Co jsou cookies</a></li>
+          <li><a href="#pouzivane">Jaké cookies používáme</a></li>
+          <li><a href="#pravni-zaklad">Právní základ</a></li>
+          <li><a href="#zmena-souhlasu">Jak změnit souhlas</a></li>
+          <li><a href="#smazani">Smazání v prohlížeči</a></li>
+          <li><a href="#ucinnost">Změny a účinnost</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose" aria-labelledby="page-title">
+        <p class="lead">
+          Na našem webu nepoužíváme žádné sledovací ani reklamní cookies. Ukládáme pouze vaši volbu
+          ohledně cookies, aby se vás web neptal při každé návštěvě znovu.
+        </p>
+
+        <section id="co-jsou-cookies" aria-labelledby="h-co">
+          <h2 id="h-co"><span class="num">01</span>Co jsou cookies</h2>
+          <p>
+            <strong>Cookies</strong> jsou malé textové soubory, které webová stránka ukládá do vašeho prohlížeče.
+            Při další návštěvě je prohlížeč stránce znovu zpřístupní, takže si web může pamatovat například
+            vaše nastavení.
+          </p>
+          <p>
+            <strong>Local storage (localStorage)</strong> je podobné úložiště v prohlížeči. Na rozdíl od cookies
+            se jeho obsah automaticky neodesílá na server – zůstává jen ve vašem zařízení. Z právního hlediska
+            se na něj vztahují stejná pravidla jako na cookies, proto jej v těchto zásadách uvádíme společně.
+          </p>
+          <p>Cookies a podobné technologie obvykle dělíme do kategorií:</p>
+          <ul>
+            <li><strong>Nezbytné</strong> – zajišťují základní fungování webu. Nevyžadují souhlas.</li>
+            <li><strong>Analytické</strong> – měří návštěvnost a pomáhají zlepšovat web. Pouze se souhlasem.</li>
+            <li><strong>Marketingové</strong> – slouží k cílení a měření reklamy. Pouze se souhlasem.</li>
+          </ul>
+        </section>
+
+        <section id="pouzivane" aria-labelledby="h-pouzivane">
+          <h2 id="h-pouzivane"><span class="num">02</span>Jaké cookies používáme</h2>
+          <p>Na tomto webu je v současnosti používáno pouze jedno úložiště:</p>
+          <div class="table-wrap" role="region" aria-labelledby="table-caption" tabindex="0">
+            <table>
+              <caption id="table-caption">Přehled cookies a úložišť používaných na webu (stav k 14. 12. 2026)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Název</th>
+                  <th scope="col">Typ</th>
+                  <th scope="col">Kategorie</th>
+                  <th scope="col">Účel</th>
+                  <th scope="col">Doba uložení</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>rapten_cookie_consent</code></td>
+                  <td>localStorage</td>
+                  <td>Nezbytné</td>
+                  <td>Uložení vaší volby souhlasu s cookies (kategorie, datum volby, verze)</td>
+                  <td>Do odvolání nebo smazání v prohlížeči</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            <strong>Analytické a marketingové cookies zatím nepoužíváme.</strong> Pokud bychom je v budoucnu zavedli,
+            doplníme je do této tabulky a spustíme je pouze s vaším předchozím souhlasem.
+          </p>
+          <p>
+            Web nenačítá žádný obsah třetích stran (například externí písma, mapy, videa nebo sociální sítě),
+            které by mohly ukládat vlastní cookies. Poskytovatel hostingu může z bezpečnostních důvodů
+            zaznamenávat IP adresy – více v <a href="ochrana-osobnich-udaju.html#hosting">Zásadách ochrany osobních údajů</a>.
+          </p>
+        </section>
+
+        <section id="pravni-zaklad" aria-labelledby="h-zaklad">
+          <h2 id="h-zaklad"><span class="num">03</span>Právní základ</h2>
+          <p>
+            Ukládání informací do vašeho zařízení upravuje <strong>§ 89 odst. 3 zákona č. 127/2005 Sb.,
+            o elektronických komunikacích</strong>. Technicky nezbytné cookies a úložiště, bez nichž by web
+            nemohl poskytnout službu, kterou jste si vyžádali, lze používat bez souhlasu. Všechny ostatní
+            (analytické, marketingové) jen na základě vašeho předchozího aktivního souhlasu.
+          </p>
+          <p>
+            Pokud jsou prostřednictvím cookies zpracovávány osobní údaje, řídí se zpracování také nařízením
+            (EU) 2016/679 (GDPR) – u nezbytného úložiště jde o náš oprávněný zájem na fungování webu
+            (čl. 6 odst. 1 písm. f) GDPR), u volitelných cookies o váš souhlas (čl. 6 odst. 1 písm. a) GDPR).
+          </p>
+          <p>
+            Souhlas je dobrovolný. Odmítnutí nemá vliv na to, jak web funguje – všechny jeho části zůstanou dostupné.
+          </p>
+        </section>
+
+        <section id="zmena-souhlasu" aria-labelledby="h-zmena">
+          <h2 id="h-zmena"><span class="num">04</span>Jak změnit souhlas</h2>
+          <p>
+            Svou volbu můžete kdykoli změnit nebo souhlas odvolat – stejně snadno, jako jste jej udělili.
+            Použijte tlačítko níže nebo odkaz „Nastavení cookies“ v patičce každé stránky.
+          </p>
+          <div class="btn-row">
+            <button class="btn" type="button" data-cookie-settings>Otevřít nastavení cookies</button>
+          </div>
+          <p>Odvolání souhlasu nemá vliv na zákonnost zpracování před jeho odvoláním.</p>
+        </section>
+
+        <section id="smazani" aria-labelledby="h-smazani">
+          <h2 id="h-smazani"><span class="num">05</span>Smazání v prohlížeči</h2>
+          <p>
+            Cookies i data local storage můžete kdykoli smazat v nastavení prohlížeče. Po smazání se vás web
+            při další návštěvě znovu zeptá na souhlas. Postup v nejčastějších prohlížečích:
+          </p>
+          <ul>
+            <li><strong>Google Chrome:</strong> Nastavení → Ochrana soukromí a zabezpečení → Soubory cookie a další data webů → Zobrazit všechna data a oprávnění webů.</li>
+            <li><strong>Mozilla Firefox:</strong> Nastavení → Soukromí a zabezpečení → Cookies a data stránek → Spravovat data.</li>
+            <li><strong>Safari (macOS):</strong> Nastavení → Soukromí → Spravovat data webových stránek.</li>
+            <li><strong>Safari (iPhone, iPad):</strong> Nastavení → Safari → Pokročilé → Data webových stránek.</li>
+            <li><strong>Microsoft Edge:</strong> Nastavení → Soubory cookie a oprávnění webu → Spravovat a odstranit soubory cookie a data webu.</li>
+          </ul>
+          <p>
+            Prohlížeč můžete také nastavit tak, aby cookies blokoval. Názvy položek se mohou podle verze
+            prohlížeče mírně lišit – podrobnosti najdete v nápovědě vašeho prohlížeče.
+          </p>
+        </section>
+
+        <section id="ucinnost" aria-labelledby="h-ucinnost">
+          <h2 id="h-ucinnost"><span class="num">06</span>Změny a účinnost</h2>
+          <p>
+            Tyto zásady aktualizujeme vždy, když změníme používané cookies. Při podstatné změně vás web
+            požádá o novou volbu.
+          </p>
+          <p>Tyto zásady jsou účinné od <strong><time datetime="2026-12-14">14. 12. 2026</time></strong>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Rapten Group – úvodní stránka">
+            <svg class="logo__mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+            <span class="logo__text" aria-hidden="true">
+              <span class="logo__name">Rapten</span>
+              <span class="logo__sub">Group</span>
+            </span>
+          </a>
+          <p class="footer__about">Rapten Group s.r.o. – stavební práce od přípravy pozemku a základových konstrukcí až po finální úpravy.</p>
+        </div>
+
+        <nav aria-label="Rychlé odkazy">
+          <h2 class="footer__title">Navigace</h2>
+          <ul class="footer__links">
+            <li><a href="index.html#o-nas">O nás</a></li>
+            <li><a href="index.html#sluzby">Služby</a></li>
+            <li><a href="index.html#postup">Jak pracujeme</a></li>
+            <li><a href="index.html#proc-my">Proč my</a></li>
+            <li><a href="index.html#reference">Reference</a></li>
+            <li><a href="index.html#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer__title">Služby</h2>
+          <ul class="footer__links">
+            <li><a href="index.html#sluzby">Zednické práce</a></li>
+            <li><a href="index.html#sluzby">Betonářské práce</a></li>
+            <li><a href="index.html#sluzby">Omítky a povrchy</a></li>
+            <li><a href="index.html#sluzby">Armovací práce</a></li>
+            <li><a href="index.html#sluzby">Zámková dlažba</a></li>
+            <li><a href="index.html#sluzby">Fasády a zateplení</a></li>
+            <li><a href="index.html#sluzby">Zemní a bourací práce</a></li>
+            <li><a href="index.html#sluzby">Ploty a oplocení</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Kontakt</h2>
+          <ul class="footer__links">
+            <!-- PLACEHOLDER kontaktů – doplnit -->
+            <li><span class="ph">+420 XXX XXX XXX</span></li>
+            <li><a href="mailto:info@rapten.cz">info@rapten.cz</a></li>
+            <li>IČO: <span class="ph">[doplnit IČO]</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <div class="footer__ident">
+          <h2 class="footer__title">Identifikace podnikatele</h2>
+          <p>
+            <strong>Rapten Group s.r.o.</strong><br>
+            Sídlo: <span class="ph">[doplnit sídlo]</span><br>
+            IČO: <span class="ph">[doplnit IČO]</span>, DIČ: <span class="ph">[doplnit DIČ]</span><br>
+            Společnost zapsaná v obchodním rejstříku vedeném <span class="ph">[doplnit krajským/městským soudem]</span>, oddíl C, vložka <span class="ph">[doplnit]</span>.
+          </p>
+        </div>
+        <nav aria-label="Právní informace">
+          <h2 class="footer__title">Právní informace</h2>
+          <ul class="footer__links">
+            <li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li>
+            <li><a href="zasady-cookies.html" aria-current="page">Zásady cookies</a></li>
+            <li><button class="ck-link-btn" type="button" data-cookie-settings>Nastavení cookies</button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Rapten Group s.r.o. Všechna práva vyhrazena.</p>
+        <a class="to-top" href="#top">
+          Nahoru
+          <svg aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,13 @@
 <!DOCTYPE html>
+<!--
+  TODO PLACEHOLDER – před spuštěním doplnit (v textu zvýrazněno oranžově, třída .ph):
+  - [doplnit sídlo]            – adresa sídla dle obchodního rejstříku (patička, kontakt)
+  - [doplnit IČO]              – IČO (patička, kontakt)
+  - [doplnit DIČ]              – DIČ, případně odstranit, pokud firma není plátcem DPH (patička, kontakt)
+  - [doplnit krajským/městským soudem] – rejstříkový soud, např. „Krajským soudem v Hradci Králové“ (patička)
+  - vložka [doplnit]           – číslo vložky v obchodním rejstříku, oddíl C (patička)
+  - telefon +420 XXX XXX XXX, oblast působení, e-mail info@rapten.cz – viz komentáře PLACEHOLDER u kontaktů
+-->
 <html lang="cs">
 <head>
   <meta charset="utf-8">
@@ -21,10 +30,14 @@
   <!-- Favicon (inline SVG) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23121314'/%3E%3Cpath fill='%23F28C28' d='M7 6h6v28H7zM15 6h12l6 6v5l-6 6H15v-5h10l2-2v-3l-2-2H15zM19 25h7l8 9h-7z'/%3E%3C/svg%3E">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts (self-hosted – žádné požadavky na třetí strany) -->
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+
+  <!-- Cookie consent (sdílené pro všechny stránky) -->
+  <link rel="stylesheet" href="assets/cookies.css">
+  <script src="assets/cookies.js" defer></script>
 
   <!-- Mark JS availability early to avoid flash of hidden reveal content -->
   <script>document.documentElement.classList.add('js');</script>
@@ -470,7 +483,7 @@
     .hero__title {
       font-size: var(--fs-h1);
       font-weight: 700;
-      line-height: 0.95;
+      line-height: 1.05;
       letter-spacing: -0.005em;
       margin-top: 1.5rem;
     }
@@ -1140,6 +1153,13 @@
     .checkbox input:checked { background: var(--c-accent); border-color: var(--c-accent); }
     .checkbox input:checked::after { transform: rotate(45deg) scale(1); }
     .field.is-invalid .checkbox input { border-color: var(--c-error); }
+    .checkbox__link {
+      color: var(--c-text);
+      text-decoration: underline;
+      text-decoration-color: var(--c-accent);
+      text-underline-offset: 3px;
+    }
+    .checkbox__link:hover { color: var(--c-accent); }
 
     .form__footer { display: grid; gap: 1rem; margin-top: 0.5rem; }
     @media (min-width: 640px) {
@@ -1227,6 +1247,29 @@
       font-size: var(--fs-xs);
       color: var(--c-text-dim);
     }
+    .footer__legal {
+      display: grid;
+      gap: 2rem;
+      padding-block: 2rem 2.25rem;
+      border-top: 1px solid var(--c-line);
+    }
+    /* Columns mirror .footer__grid so the legal links line up with the "Kontakt" column */
+    @media (min-width: 700px) {
+      .footer__legal { grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+      .footer__ident { grid-column: span 2; }
+    }
+    @media (min-width: 1024px) {
+      .footer__legal { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+      .footer__ident { grid-column: span 3; }
+    }
+    .footer__ident { font-size: var(--fs-sm); line-height: 1.6; color: var(--c-text-muted); max-width: 44rem; }
+    .footer__ident strong { color: var(--c-text); font-weight: 600; }
+    .footer__links .ck-link-btn { color: var(--c-text-muted); }
+    .footer__links .ck-link-btn:hover { color: var(--c-accent); }
+
+    /* Placeholder text that the client must fill in before launch */
+    .ph { color: var(--c-accent); font-weight: 600; }
+
     .to-top {
       display: inline-flex;
       align-items: center;
@@ -1920,7 +1963,7 @@
               <div>
                 <span class="contact-info__label">Telefon</span>
                 <!-- PLACEHOLDER: doplnit skutečné telefonní číslo a změnit na <a href="tel:+420…"> -->
-                <span class="contact-info__value">+420 XXX XXX XXX</span>
+                <span class="contact-info__value ph">+420 XXX XXX XXX</span>
               </div>
             </li>
             <li class="contact-info__item">
@@ -1949,15 +1992,16 @@
               </span>
               <div>
                 <span class="contact-info__label">IČO</span>
-                <!-- PLACEHOLDER: doplnit IČO (případně DIČ a sídlo) -->
-                <span class="contact-info__value">Doplníme</span>
+                <!-- PLACEHOLDER: doplnit IČO -->
+                <span class="contact-info__value ph">[doplnit IČO]</span>
               </div>
             </li>
           </ul>
 
           <div class="contact__company reveal" style="--d:3">
             <strong>Rapten Group s.r.o.</strong>
-            Sídlo a fakturační údaje doplníme.
+            Sídlo: <span class="ph">[doplnit sídlo]</span><br>
+            IČO: <span class="ph">[doplnit IČO]</span> · DIČ: <span class="ph">[doplnit DIČ]</span>
           </div>
         </div>
 
@@ -2021,7 +2065,7 @@
               <div class="field" data-field="souhlas">
                 <label class="checkbox" for="f-souhlas">
                   <input type="checkbox" id="f-souhlas" name="souhlas" required aria-describedby="e-souhlas">
-                  <span>Souhlasím se zpracováním osobních údajů za účelem vyřízení mé poptávky. <span class="req" aria-hidden="true" style="color:var(--c-accent)">*</span></span>
+                  <span>Beru na vědomí zpracování osobních údajů za účelem vyřízení poptávky dle <a class="checkbox__link" href="ochrana-osobnich-udaju.html">Zásad ochrany osobních údajů</a>. <span class="req" aria-hidden="true" style="color:var(--c-accent)">*</span></span>
                 </label>
                 <p class="field__error" id="e-souhlas"></p>
               </div>
@@ -2094,11 +2138,32 @@
           <h2 class="footer__title">Kontakt</h2>
           <ul class="footer__links">
             <!-- PLACEHOLDER kontaktů – doplnit -->
-            <li>+420 XXX XXX XXX</li>
+            <li><span class="ph">+420 XXX XXX XXX</span></li>
             <li><a href="mailto:info@rapten.cz">info@rapten.cz</a></li>
-            <li>IČO: doplníme</li>
+            <li>IČO: <span class="ph">[doplnit IČO]</span></li>
           </ul>
         </div>
+      </div>
+
+      <div class="footer__legal">
+        <div class="footer__ident">
+          <h2 class="footer__title">Identifikace podnikatele</h2>
+          <!-- PLACEHOLDER: údaje dle § 435 zákona č. 89/2012 Sb. (občanský zákoník) – doplnit podle obchodního rejstříku -->
+          <p>
+            <strong>Rapten Group s.r.o.</strong><br>
+            Sídlo: <span class="ph">[doplnit sídlo]</span><br>
+            IČO: <span class="ph">[doplnit IČO]</span>, DIČ: <span class="ph">[doplnit DIČ]</span><br>
+            Společnost zapsaná v obchodním rejstříku vedeném <span class="ph">[doplnit krajským/městským soudem]</span>, oddíl C, vložka <span class="ph">[doplnit]</span>.
+          </p>
+        </div>
+        <nav aria-label="Právní informace">
+          <h2 class="footer__title">Právní informace</h2>
+          <ul class="footer__links">
+            <li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li>
+            <li><a href="zasady-cookies.html">Zásady cookies</a></li>
+            <li><button class="ck-link-btn" type="button" data-cookie-settings>Nastavení cookies</button></li>
+          </ul>
+        </nav>
       </div>
 
       <div class="footer__bottom">
@@ -2251,7 +2316,7 @@
         return '';
       },
       souhlas: function (el) {
-        return el.checked ? '' : 'Pro odeslání je potřeba souhlas se zpracováním údajů.';
+        return el.checked ? '' : 'Pro odeslání prosím potvrďte, že berete na vědomí zpracování osobních údajů.';
       }
     };
 
